@@ -14,6 +14,10 @@ echo "           Haute Coiffure & Luxury Beauty Experience — Dev Server     "
 echo "======================================================================="
 echo ""
 
+# 0. Free ports 3000 and 8080 if previously occupied
+lsof -ti :3000 | xargs kill -9 2>/dev/null || true
+lsof -ti :8080 | xargs kill -9 2>/dev/null || true
+
 # 1. Start Frontend Server on port 3000
 echo "[1/3] Starting Frontend Server on http://localhost:3000..."
 python3 -m http.server 3000 --directory "$DIR/frontend" > /dev/null 2>&1 &
