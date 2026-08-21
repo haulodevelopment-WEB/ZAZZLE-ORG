@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAZZLE SALON | Book Your Appointment</title>
+  <meta name="description" content="Your time. Our expertise. Book bespoke salon, hair styling, colour, and luxury beauty treatments at Zazzle Salon.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/Z logo.png">
+  <link rel="apple-touch-icon" href="../assets/Z logo.png">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../components/navbar.css">
+  <link rel="stylesheet" href="appointment.css">
+</head>
+<body>
+
+  <!-- NAVIGATION BAR (injected by navbar-inject.js) -->
+  <div id="navbar-placeholder"></div>
+  <script src="../components/navbar-inject.js"></script>
+
+  <!-- 2. MAIN BOOKING WORKSPACE -->
+  <main class="booking-container">
+    
+    <!-- LEFT EDITORIAL PANEL -->
+    <aside class="editorial-panel">
+      <div class="editorial-top-content">
+        <span class="eyebrow-tag">BOOK APPOINTMENT</span>
+        
+        <h1 class="editorial-heading">
+          <span class="line-1">YOUR TIME.</span>
+          <span class="line-2"><em>OUR</em></span>
+          <span class="line-3">EXPERTISE.</span>
+        </h1>
+
+        <div class="gold-accent-dash"></div>
+
+        <p class="editorial-paragraph">
+          Great hair begins with a conversation. Book your session and let our artists bring your vision to life.
+        </p>
+
+        <a href="#new-client" class="client-help-link">
+          <span>NEW CLIENT?</span>
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- High-Fashion B&W Model Visual -->
+      <div class="editorial-figure-wrap">
+        <img 
+          src="../assets/booking/booking-main.png" 
+          alt="Zazzle Haute Coiffure Editorial Portrait" 
+          class="editorial-model-img"
+          loading="eager"
+        >
+      </div>
+    </aside>
+
+    <!-- RIGHT INTERACTIVE 5-STEP BOOKING FLOW -->
+    <section class="booking-flow-panel">
+      
+      <!-- STEP 01: CHOOSE YOUR LOCATION -->
+      <div class="booking-step" id="step-location">
+        <div class="step-label-col">
+          <span class="step-num">01</span>
+          <span class="step-title">CHOOSE YOUR<br>LOCATION</span>
+        </div>
+
+        <div class="step-cards-container">
+          <div class="cards-scroll-track" id="location-track">
+            
+            <div class="step-card location-card active" data-location="Coimbatore — Race Course" data-address="123, Trichy Road, Coimbatore 641018">
+              <span class="card-check-badge">✓</span>
+              <span class="card-pretag">COIMBATORE</span>
+              <h3 class="card-main-title">Race Course</h3>
+              <p class="card-desc">123, Trichy Road,<br>Coimbatore 641018</p>
+            </div>
+
+            <div class="step-card location-card" data-location="Coimbatore — RS Puram" data-address="72, R.S. Puram, Coimbatore 641002">
+              <span class="card-check-badge">✓</span>
+              <span class="card-pretag">COIMBATORE</span>
+              <h3 class="card-main-title">RS Puram</h3>
+              <p class="card-desc">72, R.S. Puram,<br>Coimbatore 641002</p>
+            </div>
+
+            <div class="step-card location-card" data-location="Coimbatore — Peelamedu" data-address="7, Avinashi Road, Coimbatore 641004">
+              <span class="card-check-badge">✓</span>
+              <span class="card-pretag">COIMBATORE</span>
+              <h3 class="card-main-title">Peelamedu</h3>
+              <p class="card-desc">7, Avinashi Road,<br>Coimbatore 641004</p>
+            </div>
+
+            <div class="step-card location-card" data-location="Tirupur — Main Branch" data-address="15, Palladam Road, Tirupur 641601">
+              <span class="card-check-badge">✓</span>
+              <span class="card-pretag">TIRUPUR</span>
+              <h3 class="card-main-title">Main Branch</h3>
+              <p class="card-desc">15, Palladam Road,<br>Tirupur 641601</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 02: CHOOSE YOUR EXPERIENCE -->
+      <div class="booking-step" id="step-experience">
+        <div class="step-label-col">
+          <span class="step-num">02</span>
+          <span class="step-title">CHOOSE YOUR<br>EXPERIENCE</span>
+        </div>
+
+        <div class="step-cards-container">
+          <div class="cards-scroll-track experience-track">
+            
+            <div class="step-card experience-card active" data-experience="CUT" data-duration="90 mins" data-thumb="../assets/booking/booking-summary-cut.png">
+              <span class="card-check-badge">✓</span>
+              <div class="card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+              </div>
+              <h3 class="card-exp-title">CUT</h3>
+            </div>
+
+            <div class="step-card experience-card" data-experience="COLOUR" data-duration="120 mins" data-thumb="../assets/booking/booking-summary-cut.png">
+              <span class="card-check-badge">✓</span>
+              <div class="card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14 12-8.5 8.5a2.12 2.12 0 1 1-3-3L11 9"></path><path d="M15 13 9 7l4-4 6 6h3a8 8 0 0 1-7 7z"></path></svg>
+              </div>
+              <h3 class="card-exp-title">COLOUR</h3>
+            </div>
+
+            <div class="step-card experience-card" data-experience="STYLING" data-duration="60 mins" data-thumb="../assets/booking/booking-summary-cut.png">
+              <span class="card-check-badge">✓</span>
+              <div class="card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"></path><path d="M8 6h8a2 2 0 0 1 2 2v13H6V8a2 2 0 0 1 2-2z"></path></svg>
+              </div>
+              <h3 class="card-exp-title">STYLING</h3>
+            </div>
+
+            <div class="step-card experience-card" data-experience="TREATMENTS" data-duration="75 mins" data-thumb="../assets/booking/booking-summary-cut.png">
+              <span class="card-check-badge">✓</span>
+              <div class="card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"></path><path d="M7 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"></path><circle cx="12" cy="15" r="2"></circle></svg>
+              </div>
+              <h3 class="card-exp-title">TREATMENTS</h3>
+            </div>
+
+            <div class="step-card experience-card" data-experience="BRIDAL" data-duration="180 mins" data-thumb="../assets/booking/booking-summary-cut.png">
+              <span class="card-check-badge">✓</span>
+              <div class="card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 18l3-10 5 6 5-6 3 10"></path><circle cx="12" cy="6" r="1.5"></circle></svg>
+              </div>
+              <h3 class="card-exp-title">BRIDAL</h3>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 03: CHOOSE YOUR STYLIST -->
+      <div class="booking-step" id="step-stylist">
+        <div class="step-label-col">
+          <span class="step-num">03</span>
+          <span class="step-title">CHOOSE YOUR<br>STYLIST</span>
+        </div>
+
+        <div class="step-cards-container">
+          <div class="cards-scroll-track stylist-track">
+            
+            <div class="step-card stylist-card active" data-stylist="Ananya" data-role="Creative Director">
+              <span class="card-check-badge">✓</span>
+              <div class="stylist-avatar-wrap">
+                <img src="../assets/booking/booking-stylist-ananya.png" alt="Ananya" class="stylist-avatar-img">
+              </div>
+              <h3 class="stylist-name">ANANYA</h3>
+              <p class="stylist-role">Creative Director</p>
+            </div>
+
+            <div class="step-card stylist-card" data-stylist="Divya" data-role="Senior Stylist">
+              <span class="card-check-badge">✓</span>
+              <div class="stylist-avatar-wrap">
+                <img src="../assets/booking/booking-stylist-divya.png" alt="Divya" class="stylist-avatar-img">
+              </div>
+              <h3 class="stylist-name">DIVYA</h3>
+              <p class="stylist-role">Senior Stylist</p>
+            </div>
+
+            <div class="step-card stylist-card" data-stylist="Karthik" data-role="Colour Specialist">
+              <span class="card-check-badge">✓</span>
+              <div class="stylist-avatar-wrap">
+                <img src="../assets/booking/booking-stylist-karthik.png" alt="Karthik" class="stylist-avatar-img">
+              </div>
+              <h3 class="stylist-name">KARTHIK</h3>
+              <p class="stylist-role">Colour Specialist</p>
+            </div>
+
+            <div class="step-card stylist-card" data-stylist="Megha" data-role="Texture Expert">
+              <span class="card-check-badge">✓</span>
+              <div class="stylist-avatar-wrap">
+                <img src="../assets/booking/booking-stylist-megha.png" alt="Megha" class="stylist-avatar-img">
+              </div>
+              <h3 class="stylist-name">MEGHA</h3>
+              <p class="stylist-role">Texture Expert</p>
+            </div>
+
+            <div class="step-card stylist-card" data-stylist="Rishi" data-role="Stylist">
+              <span class="card-check-badge">✓</span>
+              <div class="stylist-avatar-wrap">
+                <img src="../assets/booking/booking-stylist-rishi.png" alt="Rishi" class="stylist-avatar-img">
+              </div>
+              <h3 class="stylist-name">RISHI</h3>
+              <p class="stylist-role">Stylist</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 04: PICK A DATE -->
+      <div class="booking-step" id="step-date">
+        <div class="step-label-col">
+          <span class="step-num">04</span>
+          <span class="step-title">PICK A DATE</span>
+        </div>
+
+        <div class="step-date-wrapper">
+          <div class="date-header-row">
+            <div class="month-selector-wrapper">
+              <button class="month-selector-label" id="month-selector-btn" type="button" aria-haspopup="true" aria-expanded="false">
+                <span id="month-label-text">MAY 2024</span> <span class="caret">⌵</span>
+              </button>
+              <div class="month-dropdown-menu" id="month-dropdown-menu" aria-hidden="true"></div>
+            </div>
+            <div class="date-arrows">
+              <button class="date-nav-btn prev" id="date-prev-btn" aria-label="Previous week" type="button">‹</button>
+              <button class="date-nav-btn next" id="date-next-btn" aria-label="Next week" type="button">›</button>
+            </div>
+          </div>
+
+          <div class="date-pills-row" id="date-pills-row">
+            <div class="date-pill-box" data-date="Mon, 20 May 2024">
+              <span class="date-day-label">MON</span>
+              <span class="date-num">20</span>
+            </div>
+            <div class="date-pill-box active" data-date="Tue, 21 May 2024">
+              <span class="date-day-label">TUE</span>
+              <span class="date-num">21</span>
+            </div>
+            <div class="date-pill-box" data-date="Wed, 22 May 2024">
+              <span class="date-day-label">WED</span>
+              <span class="date-num">22</span>
+            </div>
+            <div class="date-pill-box" data-date="Thu, 23 May 2024">
+              <span class="date-day-label">THU</span>
+              <span class="date-num">23</span>
+            </div>
+            <div class="date-pill-box" data-date="Fri, 24 May 2024">
+              <span class="date-day-label">FRI</span>
+              <span class="date-num">24</span>
+            </div>
+            <div class="date-pill-box" data-date="Sat, 25 May 2024">
+              <span class="date-day-label">SAT</span>
+              <span class="date-num">25</span>
+            </div>
+            <div class="date-pill-box" data-date="Sun, 26 May 2024">
+              <span class="date-day-label">SUN</span>
+              <span class="date-num">26</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 05: PICK A TIME -->
+      <div class="booking-step" id="step-time">
+        <div class="step-label-col">
+          <span class="step-num">05</span>
+          <span class="step-title">PICK A TIME</span>
+        </div>
+
+        <div class="time-slots-row">
+          <button class="time-slot-btn" data-time="10:00 AM">10:00 AM</button>
+          <button class="time-slot-btn active" data-time="11:30 AM">11:30 AM</button>
+          <button class="time-slot-btn" data-time="01:00 PM">01:00 PM</button>
+          <button class="time-slot-btn" data-time="02:30 PM">02:30 PM</button>
+          <button class="time-slot-btn" data-time="04:00 PM">04:00 PM</button>
+          <button class="time-slot-btn" data-time="05:30 PM">05:30 PM</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- 3. FLOATING / STICKY SUMMARY & BOOKING CONFIRMATION BAR -->
+  <footer class="booking-summary-bar" id="summary-bar">
+    <div class="summary-content-left">
+      <div class="summary-thumb-wrap">
+        <img 
+          src="../assets/booking/booking-summary-cut.png" 
+          alt="Selected Cut" 
+          class="summary-thumb-img" 
+          id="summary-thumb"
+        >
+      </div>
+
+      <div class="summary-service-info">
+        <h4 class="summary-title" id="summary-experience">CUT</h4>
+        <p class="summary-sub" id="summary-stylist">with Ananya</p>
+        <p class="summary-datetime" id="summary-datetime">Tue, 21 May 2024<br>11:30 AM</p>
+      </div>
+
+      <div class="summary-meta-item">
+        <span class="meta-label">LOCATION</span>
+        <span class="meta-value" id="summary-location">Coimbatore — Race Course</span>
+      </div>
+
+      <div class="summary-meta-item">
+        <span class="meta-label">DURATION</span>
+        <span class="meta-value" id="summary-duration">90 mins</span>
+      </div>
+    </div>
+
+    <div class="summary-action-right">
+      <button class="confirm-booking-btn" id="confirm-booking-btn">
+        <span>BOOK YOUR SESSION</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <div class="security-caption">
+        <span class="lock-icon">🔒</span>
+        <span>YOUR INFORMATION IS SECURE AND CONFIDENTIAL.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 4. BOOKING CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirmation-modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-icon-wrap">✦</div>
+      <h3 class="modal-title">APPOINTMENT CONFIRMED</h3>
+      <p class="modal-message">
+        Thank you for reserving with ZAZZLE Salon. Your bespoke session has been booked.
+      </p>
+      <div class="modal-details-card">
+        <div class="detail-row"><span>Service</span><strong id="modal-service">CUT</strong></div>
+        <div class="detail-row"><span>Stylist</span><strong id="modal-stylist">Ananya</strong></div>
+        <div class="detail-row"><span>Date & Time</span><strong id="modal-datetime">Tue, 21 May 2024 @ 11:30 AM</strong></div>
+        <div class="detail-row"><span>Location</span><strong id="modal-location">Coimbatore — Race Course</strong></div>
+      </div>
+      <button class="modal-close-btn" id="modal-close-btn">DONE</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../components/navbar.js?v=40"></script>
+  <script src="appointment.js?v=40"></script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+/* ==========================================================================
+   ZAZZLE SALON - GLOBAL EDITORIAL LUXURY FOOTER STYLESHEET
+   - Exact recreation of editorial black & gold reference design
+   - Fully responsive for Desktop, Tablet, and Mobile
+   ========================================================================== */
+
+.editorial-footer {
+  width: 100%;
+  background-color: #0C0C0C;
+  color: #FFFFFF;
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', -apple-system, sans-serif);
+  padding: 72px 0 36px 0;
+  overflow: hidden;
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0 4vw;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   1. TOP MAIN GRID (Brand, Nav Columns, Stay Inspired)
+   ========================================================================== */
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 1.2fr 2.2fr;
+  gap: 4vw;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Column 1: Brand & Tagline */
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-brand-logo-link {
+  display: inline-block;
+  margin-bottom: 6px;
+  transition: opacity 0.3s ease;
+}
+
+.footer-brand-logo-link:hover {
+  opacity: 0.85;
+}
+
+.footer-brand-logo-img {
+  height: clamp(34px, 3.6vw, 48px);
+  width: auto;
+  display: block;
+  filter: invert(1) hue-rotate(185deg) brightness(1.35) contrast(1.05);
+}
+
+.footer-gold-dash {
+  width: 32px;
+  height: 1px;
+  background-color: #C5A880;
+  margin: 20px 0 24px 0;
+}
+
+.footer-brand-tagline {
+  font-family: 'Playfair Display', 'Bodoni Moda', Georgia, serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
+  color: #E2DFD8;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.tagline-italic {
+  font-style: italic;
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.24em;
+}
+
+.footer-brand-desc {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #8E8A83;
+  max-width: 300px;
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+
+.footer-brand-monogram {
+  width: 50px;
+  height: auto;
+  opacity: 0.9;
+}
+
+.monogram-z-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Columns 2, 3, 4: Navigation Columns */
+.footer-nav-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-col-title {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #C5A880; /* Elegant champagne gold */
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-links-list li a {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #A39E93;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+  display: inline-block;
+}
+
+.footer-links-list li a:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+/* Column 5: Stay Inspired & Newsletter */
+.footer-newsletter-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.newsletter-sub {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8E8A83;
+  margin-bottom: 22px;
+}
+
+.footer-email-form {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 8px;
+  margin-bottom: 28px;
+  transition: border-color 0.3s ease;
+}
+
+.footer-email-form:focus-within {
+  border-bottom-color: #C5A880;
+}
+
+.footer-email-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 12px;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+  padding-right: 28px;
+}
+
+.footer-email-input::placeholder {
+  color: #736E65;
+}
+
+.footer-email-btn {
+  position: absolute;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #C5A880;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.footer-email-btn:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+.footer-book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 20px;
+  border: 1px solid #A9823E;
+  background: transparent;
+  color: #C5A880;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-book-btn .btn-arrow {
+  font-size: 13px;
+  transition: transform 0.3s ease;
+}
+
+.footer-book-btn:hover {
+  background-color: #A9823E;
+  color: #FFFFFF;
+  border-color: #A9823E;
+  box-shadow: 0 4px 20px rgba(169, 130, 62, 0.25);
+}
+
+.footer-book-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   2. MIDDLE ROW (Locations & Contact Info)
+   ========================================================================== */
+.footer-locations-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 1.6fr 1.6fr 1.6fr 2.4fr;
+  gap: 2.5vw;
+  padding: 44px 0 44px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: flex-start;
+}
+
+.loc-header-col {
+  display: flex;
+}
+
+.loc-tag {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #C5A880;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.loc-item-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loc-name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #E2DFD8;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.loc-name span {
+  font-weight: 500;
+  color: #8E8A83;
+  font-size: 9.5px;
+}
+
+.loc-addr {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #8E8A83;
+}
+
+.loc-map-link {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #C5A880;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+  margin-top: 4px;
+}
+
+.loc-map-link:hover {
+  color: #FFFFFF;
+}
+
+/* Contact Column */
+.loc-contact-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.contact-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-icon {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.contact-val {
+  font-size: 11.5px;
+  color: #C5A880;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s ease;
+}
+
+a.contact-val:hover {
+  color: #FFFFFF;
+}
+
+.contact-val .contact-sub {
+  color: #8E8A83;
+  margin-left: 4px;
+  font-size: 10.5px;
+}
+
+/* ==========================================================================
+   3. BOTTOM ROW (Copyright, Legal, Social Links)
+   ========================================================================== */
+.footer-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: #736E65;
+  text-transform: uppercase;
+}
+
+.footer-copy {
+  font-weight: 500;
+}
+
+.footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-legal-links a {
+  color: #736E65;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-legal-links a:hover {
+  color: #FFFFFF;
+}
+
+.legal-divider {
+  color: rgba(255, 255, 255, 0.12);
+}
+
+.footer-social-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.social-label {
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #8E8A83;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.social-icon-link {
+  color: #A39E93;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.social-icon-link:hover {
+  color: #C5A880;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .footer-top-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr 2fr;
+    gap: 3vw;
+  }
+  .footer-locations-grid {
+    grid-template-columns: 1fr 1.5fr 1.5fr 1.5fr 1.5fr;
+    gap: 24px;
+  }
+  .loc-contact-col {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-left: 0;
+    padding-top: 20px;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer-top-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+  .footer-newsletter-col {
+    grid-column: 1 / -1;
+    max-width: 440px;
+  }
+  .footer-locations-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .loc-header-col {
+    grid-column: 1 / -1;
+  }
+  .footer-bottom-bar {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  .footer-legal-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-top-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .footer-locations-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .loc-contact-col {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

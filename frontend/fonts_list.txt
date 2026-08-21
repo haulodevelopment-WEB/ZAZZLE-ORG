@@ -1,0 +1,86 @@
+==========================================================================
+ ZAZZLE SALON - COMPLETE TYPOGRAPHY & FONTS REFERENCE CATALOGUE
+==========================================================================
+
+1. GOOGLE FONTS IMPORTED ACROSS THE PROJECT
+--------------------------------------------------------------------------
+• Cormorant Garamond
+  - Weights: 300, 400, 500, 600, 700 (Regular & Italic)
+  - Characteristics: Traditional luxury serif, fine hairlines, romantic italics
+  - Usage: Overlay headlines, service numbers, editorial titles
+
+• Bodoni Moda
+  - Optical Sizes: 6..96pt, Weights: 300, 400, 500, 600, 700, 800, 900
+  - Characteristics: High-contrast Didone modern display serif, razor-sharp serifs
+  - Usage: Fashion editorial titles, oversized display headlines, Vogue-style covers
+
+• Tenor Sans
+  - Characteristics: Slim, elegant humanist sans-serif with subtle serif elegance
+  - Usage: Giant hero headlines ("ZAZZLE"), section titles, editorial subheadings
+
+• Italiana
+  - Characteristics: Italian high-fashion display serif inspired by classic architecture
+  - Usage: Editorial captions, luxury brand titles, high-end beauty accents
+
+• Playfair Display
+  - Weights: 400, 500, 600, 700, 800, 900 (Regular & Italic)
+  - Characteristics: Transitional editorial serif with delicate italics
+  - Usage: Magazine-style typography, script pairings, lookbook headings
+
+• Cinzel
+  - Weights: 400, 500, 600, 700
+  - Characteristics: Classical Roman inscriptional uppercase serif
+  - Usage: Brand emblems, luxury insignias, formal titles
+
+• GFS Didot / Libre Bodoni / Prata
+  - Characteristics: French Didot & Italian Bodoni revival serifs with high stroke contrast
+  - Usage: Classic haute coiffure editorial headlines
+
+• Manrope
+  - Weights: 200, 300, 400, 500, 600, 700, 800
+  - Characteristics: Modern geometric/semi-humanist sans-serif with exceptional readability
+  - Usage: Service descriptions, body paragraphs, technical details, card descriptions
+
+• Plus Jakarta Sans
+  - Weights: 300, 400, 500, 600, 700, 800
+  - Characteristics: Contemporary grotesque sans-serif with clean proportions
+  - Usage: Navigation bar links, buttons, UI controls, metadata labels
+
+• Montserrat
+  - Weights: 200, 300, 400, 800, 900
+  - Characteristics: Urban geometric sans-serif
+  - Usage: Category tags, tracking headers, uppercase subtitles
+
+• Syncopate
+  - Weights: 400, 700
+  - Characteristics: Wide-set extended tracking sans-serif
+  - Usage: Minimalist modern accents, horizontal tracking headers
+
+• Caveat & WindSong
+  - Characteristics: Fluid cursive handwriting and expressive signature calligraphy
+  - Usage: Handwritten editorial annotations, stylist signatures, quote accents
+
+
+2. FONT STACKS CONFIGURED IN CSS
+--------------------------------------------------------------------------
+/* Display & Luxury Serifs */
+--font-serif-luxury:   'Cormorant Garamond', 'Bodoni Moda', Georgia, serif;
+--font-bodoni:         'Bodoni Moda', 'Italiana', 'Cormorant Garamond', serif;
+--font-didot:          'Bodoni Moda', 'GFS Didot', 'Didot', Georgia, serif;
+--font-headline-slim:  'Tenor Sans', 'Italiana', 'Cormorant Garamond', serif;
+--font-serif-display:  'Italiana', 'Bodoni Moda', Georgia, serif;
+--font-brand:          'Cinzel', serif;
+
+/* UI & Body Sans-Serifs */
+--font-ui:             'Manrope', 'Plus Jakarta Sans', -apple-system, sans-serif;
+--font-sans:           'Manrope', 'Plus Jakarta Sans', 'Montserrat', -apple-system, sans-serif;
+
+/* Script Accents */
+--font-script:         'Caveat', 'WindSong', cursive;
+
+
+3. GOOGLE FONTS CDN IMPORT SNIPPET
+--------------------------------------------------------------------------
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,300..900;1,6..96,300..900&family=Caveat:wght@500;600;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Italiana&family=Manrope:wght@200;300;400;500;600;700;800&family=Montserrat:wght@200;300;400;800;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tenor+Sans&family=WindSong:wght@400;500&display=swap" rel="stylesheet">

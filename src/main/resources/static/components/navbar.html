@@ -1,0 +1,112 @@
+<!-- ==========================================================================
+     ZAZZLE SALON - FLOATING ISLAND FUSED CAPSULE NAVBAR (EXACT REFERENCE SHAPE)
+     ========================================================================== -->
+<header class="dynamic-navbar" id="global-navbar">
+  <div class="nav-container">
+    
+    <!-- Brand Logo Lockup (Left) -->
+    <div class="nav-brand">
+      <a href="../home/home.html" class="brand-link" id="nav-brand-link">
+        <img 
+          src="../assets/logo-zazzle-transparent.png" 
+          alt="ZAZZLE" 
+          class="nav-brand-typo"
+        >
+      </a>
+    </div>
+
+    <!-- Center/Right Floating Fused Capsule Dock -->
+    <div class="nav-dock-wrapper">
+      
+      <!-- 1. Left Globe Circle Capsule (With 270° Downward Radial Orbit Menu) -->
+      <div class="nav-globe-pill" id="nav-globe-pill" title="Quick Services Menu" role="button" aria-expanded="false" tabindex="0">
+        <span class="globe-circle-inner">
+          <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </span>
+
+        <!-- 270-Degree Downward Radial Orbit Container -->
+        <div class="globe-radial-orbit-container" id="globe-services-menu" aria-hidden="true">
+          <a href="../home/home.html#services" class="radial-service-pill radial-node-1" data-service="cut">
+            <span class="service-num">01</span>
+            <span class="service-name">PRECISION CUT</span>
+            <span class="service-arrow">↗</span>
+          </a>
+
+          <a href="../home/home.html#services" class="radial-service-pill radial-node-2" data-service="colour">
+            <span class="service-num">02</span>
+            <span class="service-name">BALAYAGE & COLOUR</span>
+            <span class="service-arrow">↗</span>
+          </a>
+
+          <a href="../home/home.html#services" class="radial-service-pill radial-node-3" data-service="treatments">
+            <span class="service-num">03</span>
+            <span class="service-name">KERATIN & BOTOX</span>
+            <span class="service-arrow">↗</span>
+          </a>
+
+          <a href="../home/home.html#services" class="radial-service-pill radial-node-4" data-service="scalp">
+            <span class="service-num">04</span>
+            <span class="service-name">SCALP REVITALIZING</span>
+            <span class="service-arrow">↗</span>
+          </a>
+
+          <a href="../home/home.html#services" class="radial-service-pill radial-node-5" data-service="styling">
+            <span class="service-num">05</span>
+            <span class="service-name">EDITORIAL STYLING</span>
+            <span class="service-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Middle Navigation Links Capsule -->
+      <nav class="nav-pill-bar" id="nav-menu" aria-label="Main Navigation">
+        <ul class="nav-pill-links nav-link-list">
+          <li class="nav-pill-item"><a href="../home/home.html" class="nav-pill-link nav-link active" data-page="home">Home</a></li>
+          <li class="nav-pill-divider"></li>
+          <li class="nav-pill-item"><a href="#services" class="nav-pill-link nav-link" data-page="services">Services</a></li>
+          <li class="nav-pill-divider"></li>
+          <li class="nav-pill-item"><a href="#portfolio" class="nav-pill-link nav-link" data-page="work">Work</a></li>
+          <li class="nav-pill-divider"></li>
+          <li class="nav-pill-item"><a href="#journal" class="nav-pill-link nav-link" data-page="journal">The Journal</a></li>
+          <li class="nav-pill-divider"></li>
+          <li class="nav-pill-item"><a href="#about" class="nav-pill-link nav-link" data-page="about">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- 3. Connected Action Capsule Button -->
+      <a href="../appointment/appointment.html" class="nav-pill-cta" id="nav-book-cta">
+        <span>Book Appointment</span>
+        <span class="cta-arrow">↗</span>
+      </a>
+
+      <!-- Hamburger Button (Mobile / Tablet) -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle Mobile Navigation" aria-expanded="false">
+        <span class="hamburger-line line-1"></span>
+        <span class="hamburger-line line-2"></span>
+        <span class="hamburger-line line-3"></span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer-content">
+      <ul class="drawer-links">
+        <li><a href="../home/home.html" class="drawer-link">Home</a></li>
+        <li><a href="#services" class="drawer-link">Services</a></li>
+        <li><a href="#portfolio" class="drawer-link">Work</a></li>
+        <li><a href="#journal" class="drawer-link">The Journal</a></li>
+        <li><a href="#about" class="drawer-link">About</a></li>
+      </ul>
+      <div class="drawer-footer">
+        <a href="../appointment/appointment.html" class="drawer-cta-btn">Book Appointment ↗</a>
+        <p class="drawer-meta">© 2026 ZAZZLE SALON • HAUTE COIFFURE</p>
+      </div>
+    </div>
+  </div>
+</header>

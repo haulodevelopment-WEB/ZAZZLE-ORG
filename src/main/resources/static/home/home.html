@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAZZLE SALON | Haute Coiffure & Luxury Beauty</title>
+  <meta name="description"
+    content="Where artistry, science and care come together to create looks that are distinctly you. Recreate your signature style at Zazzle Salon.">
+
+  <!-- Favicon / Web Page URL Icon -->
+  <link rel="icon" type="image/png" href="../assets/Z logo.png">
+  <link rel="apple-touch-icon" href="../assets/Z logo.png">
+
+  <!-- Exact Google Fonts imported across Zazzle -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Alex+Brush&family=Antonio:wght@300;400;500;600;700&family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Tenor+Sans&family=Italiana&family=Caveat:wght@500;600;700&family=Montserrat:wght@200;300;400;800;900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,300..900;1,6..96,300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=WindSong:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Manrope:wght@200;300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../components/navbar.css?v=11">
+  <link rel="stylesheet" href="../components/footer.css?v=11">
+  <link rel="stylesheet" href="home.css?v=11">
+
+  <!-- Lenis Smooth Scroll -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.14/dist/lenis.css">
+
+  <!-- GSAP + ScrollTrigger (for cinematic THE WORK reveal) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <style>
+    /* Direct Beauty Edit Section Styles — Pixel-Perfect Reference Match */
+    .beauty-edit-section {
+      position: relative;
+      width: 100%;
+      background-color: #F8F5EF;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .beauty-edit-stage {
+      position: relative;
+      width: 100%;
+      min-height: clamp(420px, 40vw, 620px);
+      display: flex;
+      align-items: center;
+    }
+
+    .beauty-edit-hero-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: 1;
+      pointer-events: none;
+      display: block;
+    }
+
+    .beauty-edit-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: clamp(30px, 4vw, 60px) clamp(30px, 6vw, 90px);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+    }
+
+    .beauty-edit-content {
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .beauty-edit-eyebrow-wrap {
+      margin-bottom: 18px;
+    }
+
+    .beauty-edit-eyebrow {
+      display: block;
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.20em;
+      color: #1A1816;
+      text-transform: uppercase;
+    }
+
+    .beauty-edit-line {
+      display: block;
+      width: 28px;
+      height: 1.5px;
+      background-color: #B88E4B;
+      margin-top: 10px;
+    }
+
+    .beauty-edit-title {
+      font-family: 'Playfair Display', 'Bodoni Moda', 'Italiana', Georgia, serif;
+      font-size: clamp(48px, 5.2vw, 78px);
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin: 0 0 24px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .beauty-edit-title .title-dark {
+      color: #111111;
+      display: block;
+      font-weight: 400;
+    }
+
+    .beauty-edit-title .title-gold {
+      color: #B88E4B;
+      display: block;
+      font-weight: 400;
+    }
+
+    .beauty-edit-desc {
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(13.5px, 1.05vw, 15px);
+      font-weight: 400;
+      line-height: 1.65;
+      color: #4A453E;
+      margin: 0 0 28px 0;
+      letter-spacing: 0.01em;
+    }
+
+    .beauty-edit-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 13px 36px;
+      border-radius: 999px;
+      border: 1.5px solid #C8A96E;
+      background-color: transparent;
+      text-decoration: none !important;
+      color: #111111;
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+    }
+
+    .beauty-edit-cta .cta-label {
+      border-bottom: none !important;
+      text-decoration: none !important;
+      padding-bottom: 0;
+    }
+
+    .beauty-edit-cta .cta-arrow {
+      font-size: 14px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .beauty-edit-cta:hover {
+      background-color: #111111;
+      border-color: #111111;
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .beauty-edit-cta:hover .cta-label {
+      border-bottom: none !important;
+      text-decoration: none !important;
+    }
+
+    .beauty-edit-cta:hover .cta-arrow {
+      transform: translateX(5px);
+    }
+
+    @media (max-width: 900px) {
+      .beauty-edit-stage {
+        min-height: auto;
+        padding: 60px 0;
+      }
+
+      .beauty-edit-hero-img {
+        object-position: 70% center;
+      }
+
+      .beauty-edit-content {
+        max-width: 100%;
+        background: rgba(248, 245, 239, 0.90);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 32px 24px;
+        border-radius: 4px;
+      }
+    }
+
+    /* 5. Product Catalog Grid Styles */
+    .products-catalog-section {
+      width: 100%;
+      background-color: #F8F5EF;
+      padding: 10px 0 80px 0;
+      box-sizing: border-box;
+    }
+
+    .products-catalog-container {
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 3.5vw, 60px);
+      box-sizing: border-box;
+    }
+
+    .products-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(14px, 1.5vw, 24px);
+      align-items: stretch;
+    }
+
+    .product-item-card {
+      display: grid;
+      grid-template-columns: 46% 54%;
+      background-color: #FBF9F5;
+      border: 1px solid rgba(17, 17, 17, 0.06);
+      box-shadow: 0 4px 18px rgba(17, 17, 17, 0.02);
+      overflow: hidden;
+      min-height: 270px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.06);
+      border-color: rgba(184, 142, 75, 0.35);
+    }
+
+    .product-item-media {
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      background-color: #F0ECE3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-item-media img,
+    .product-item-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      transform: scale(1.32);
+      transform-origin: 48% 44%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .product-item-card:hover .product-item-img {
+      transform: scale(1.36);
+    }
+
+    .product-placeholder-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #9E9689;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .product-placeholder-icon {
+      stroke: #B88E4B;
+      opacity: 0.75;
+    }
+
+    .product-placeholder-label {
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7D766C;
+    }
+
+    .product-item-info {
+      padding: 22px 18px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+
+    .product-item-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .product-item-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #B88E4B;
+      display: block;
+    }
+
+    .product-item-dash {
+      display: block;
+      width: 20px;
+      height: 1px;
+      background-color: #B88E4B;
+      margin-top: 5px;
+    }
+
+    .product-item-title {
+      font-family: 'Playfair Display', 'Bodoni Moda', Georgia, serif;
+      font-size: clamp(16px, 1.25vw, 19px);
+      font-weight: 400;
+      line-height: 1.12;
+      color: #111111;
+      text-transform: uppercase;
+      margin: 0 0 14px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-item-title .p-num {
+      font-size: 0.9em;
+      color: #111111;
+      display: block;
+    }
+
+    .product-item-title .p-name {
+      color: #111111;
+      display: block;
+      letter-spacing: 0.02em;
+    }
+
+    .product-item-desc {
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: #4A453E;
+      margin: 0 0 18px 0;
+    }
+
+    .product-item-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #111111;
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      margin-top: auto;
+    }
+
+    .product-item-cta .cta-text {
+      border-bottom: 1px solid #111111;
+      padding-bottom: 2px;
+      transition: border-color 0.3s ease;
+    }
+
+    .product-item-cta .cta-arrow {
+      font-size: 13px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .product-item-cta:hover {
+      color: #B88E4B;
+    }
+
+    .product-item-cta:hover .cta-text {
+      border-bottom-color: #B88E4B;
+    }
+
+    .product-item-cta:hover .cta-arrow {
+      transform: translateX(4px);
+    }
+
+    .products-catalog-footer {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(17, 17, 17, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+
+    .product-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .product-feature-icon-wrap {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .product-feature-icon {
+      stroke: #1A1816;
+      width: 30px;
+      height: 30px;
+    }
+
+    .product-feature-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .product-feature-title {
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #1A1816;
+      text-transform: uppercase;
+      margin: 0 0 4px 0;
+    }
+
+    .product-feature-desc {
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #4A453E;
+      margin: 0;
+    }
+
+    .product-view-all-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #111111;
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #B88E4B;
+      transition: all 0.3s ease;
+    }
+
+    .product-view-all-cta .view-all-arrow {
+      font-size: 13px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .product-view-all-cta:hover {
+      color: #B88E4B;
+      border-bottom-color: #111111;
+    }
+
+    .product-view-all-cta:hover .view-all-arrow {
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 1280px) {
+      .products-catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .products-catalog-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .products-catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* 6. Journal Hero Section Styles */
+    .journal-hero-section {
+      position: relative;
+      width: 100%;
+      background-color: #F8F5EF;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .journal-hero-stage {
+      position: relative;
+      width: 100%;
+      min-height: clamp(360px, 32vw, 500px);
+      display: flex;
+      align-items: center;
+    }
+
+    .journal-hero-bg-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 55% top;
+      z-index: 1;
+      pointer-events: none;
+      display: block;
+    }
+
+    .journal-hero-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: clamp(24px, 3vw, 42px) clamp(30px, 6vw, 90px);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .journal-hero-left {
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .journal-hero-eyebrow-wrap {
+      margin-bottom: 14px;
+    }
+
+    .journal-hero-eyebrow {
+      display: block;
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.20em;
+      color: #1A1816;
+      text-transform: uppercase;
+    }
+
+    .journal-hero-line {
+      display: block;
+      width: 28px;
+      height: 1.5px;
+      background-color: #B88E4B;
+      margin-top: 8px;
+    }
+
+    .journal-hero-title {
+      font-family: 'Playfair Display', 'Bodoni Moda', 'Italiana', Georgia, serif;
+      font-size: clamp(42px, 4.4vw, 68px);
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin: 0 0 20px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .journal-hero-title .title-dark {
+      color: #111111;
+      display: block;
+      font-weight: 400;
+    }
+
+    .journal-hero-title .title-gold {
+      color: #B88E4B;
+      display: block;
+      font-weight: 400;
+    }
+
+    .journal-hero-desc {
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(13px, 1.0vw, 14.5px);
+      font-weight: 400;
+      line-height: 1.6;
+      color: #4A453E;
+      margin: 0 0 22px 0;
+      letter-spacing: 0.01em;
+    }
+
+    .journal-hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #111111;
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .journal-hero-cta .cta-label {
+      border-bottom: 1px solid #111111;
+      padding-bottom: 3px;
+      transition: border-color 0.3s ease;
+    }
+
+    .journal-hero-cta .cta-arrow {
+      font-size: 14px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .journal-hero-cta:hover {
+      color: #B88E4B;
+    }
+
+    .journal-hero-cta:hover .cta-label {
+      border-bottom-color: #B88E4B;
+    }
+
+    .journal-hero-cta:hover .cta-arrow {
+      transform: translateX(4px);
+    }
+
+    .journal-hero-right {
+      position: relative;
+      max-width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      margin-right: clamp(10px, 3vw, 40px);
+    }
+
+    .journal-quote-box {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .journal-quote-mark {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 34px;
+      line-height: 0.8;
+      color: #B88E4B;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .journal-quote-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(14.5px, 1.1vw, 16.5px);
+      font-weight: 400;
+      line-height: 1.45;
+      color: #2E2B27;
+      margin: 0 0 14px 0;
+      letter-spacing: 0.01em;
+    }
+
+    .journal-quote-dash {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background-color: #B88E4B;
+    }
+
+    .journal-watermark-z {
+      position: absolute;
+      right: -20px;
+      bottom: -40px;
+      font-family: 'Playfair Display', 'Bodoni Moda', Georgia, serif;
+      font-size: clamp(140px, 13vw, 210px);
+      font-weight: 300;
+      color: rgba(184, 142, 75, 0.15);
+      line-height: 1;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @media (max-width: 960px) {
+      .journal-hero-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+      }
+
+      .journal-hero-stage {
+        min-height: auto;
+        padding: 60px 0;
+      }
+
+      .journal-hero-bg-img {
+        object-position: 70% center;
+      }
+
+      .journal-hero-left,
+      .journal-hero-right {
+        max-width: 100%;
+        background: rgba(248, 245, 239, 0.90);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 32px 24px;
+        border-radius: 4px;
+      }
+    }
+
+    /* 7. Journal Articles Grid Styles */
+    .journal-articles-section {
+      width: 100%;
+      background-color: #F8F5EF;
+      padding: 10px 0 90px 0;
+      box-sizing: border-box;
+    }
+
+    .journal-articles-container {
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 3.5vw, 60px);
+      box-sizing: border-box;
+    }
+
+    .journal-articles-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(16px, 1.8vw, 28px);
+      width: 100%;
+    }
+
+    .journal-article-card {
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      box-sizing: border-box;
+    }
+
+    .journal-article-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.18 / 1;
+      overflow: hidden;
+      background-color: #ECE7DF;
+      margin-bottom: 20px;
+    }
+
+    .journal-article-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .journal-article-card:hover .journal-article-img {
+      transform: scale(1.04);
+    }
+
+    .journal-article-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex-grow: 1;
+    }
+
+    .journal-article-tag {
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #B88E4B;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .journal-article-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(15.5px, 1.2vw, 18.5px);
+      font-weight: 400;
+      line-height: 1.32;
+      color: #111111;
+      margin: 0 0 12px 0;
+      letter-spacing: -0.01em;
+    }
+
+    .journal-article-desc {
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #5A554E;
+      margin: 0 0 20px 0;
+      flex-grow: 1;
+    }
+
+    .journal-article-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #111111;
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: auto;
+      transition: all 0.3s ease;
+    }
+
+    .journal-article-cta .cta-text {
+      border-bottom: 1px solid #111111;
+      padding-bottom: 2px;
+      transition: border-color 0.3s ease;
+    }
+
+    .journal-article-cta .cta-arrow {
+      font-size: 13px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .journal-article-cta:hover {
+      color: #B88E4B;
+    }
+
+    .journal-article-cta:hover .cta-text {
+      border-bottom-color: #B88E4B;
+    }
+
+    .journal-article-cta:hover .cta-arrow {
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 1200px) {
+      .journal-articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .journal-articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .journal-articles-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       1. HERO SECTION — EXACT REFERENCE EDITORIAL LUXURY LAYOUT
+       ========================================================================== -->
+  <section class="hero-canvas" id="hero" aria-label="Hero Section">
+
+    <!-- ======= NAVIGATION BAR (injected by navbar-inject.js) ======= -->
+    <div id="navbar-placeholder"></div>
+    <script src="../components/navbar-inject.js?v=8"></script>
+
+    <!-- ======= HERO STAGE ======= -->
+    <div class="hero-stage">
+
+      <!-- RIGHT: Large portrait image -->
+      <div class="hero-portrait-wrap" aria-hidden="true">
+        <img src="../assets/Hero-image.png" alt="Zazzle Salon signature look — editorial model"
+          class="hero-portrait-img" id="hero-model-img">
+      </div>
+
+      <!-- LEFT: All text content -->
+      <div class="hero-content-col">
+
+        <div class="hero-text-block">
+          <!-- Category label -->
+          <div class="hero-category-label">
+            <span>HAIR</span>
+            <span class="category-dot">•</span>
+            <span>BEAUTY</span>
+            <span class="category-dot">•</span>
+            <span>CARE</span>
+          </div>
+
+          <!-- Main editorial headline (Exact reference match) -->
+          <h1 class="hero-headline" aria-label="Crafted to make you unforgettable.">
+            <span>CRAFTED</span>
+            <span>TO MAKE</span>
+            <span>YOU</span>
+            <span class="headline-italic">UNFORGETTABLE.</span>
+          </h1>
+
+          <!-- Description (Exact reference match) -->
+          <p class="hero-description">
+            Zazzle is more than a salon.<br>
+            It's where artistry, science<br>
+            and style come together<br>
+            to create your signature look.
+          </p>
+
+          <!-- CTA Button Group (Exact Reference Pill Buttons) -->
+          <div class="hero-cta-group">
+            <a href="../appointment/appointment.html" class="hero-pill-btn hero-pill-primary" id="hero-book-cta">
+              <span class="btn-text">BOOK YOUR SESSION</span>
+              <span class="btn-arrow">&rarr;</span>
+            </a>
+            <a href="#portfolio" class="hero-pill-btn hero-pill-secondary" id="hero-explore-works-cta">
+              <span class="btn-text">EXPLORE OUR WORK</span>
+              <span class="btn-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Location detail — pinned to bottom of column -->
+        <div class="hero-location-detail">
+          <div class="location-vertical-line"></div>
+          <div class="location-text">
+            <span>SINCE 2016</span>
+            <span>COIMBATORE</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM RIGHT: Scroll indicator -->
+      <div class="hero-scroll-indicator" aria-label="Scroll to explore">
+        <div class="scroll-circle">
+          <div class="scroll-arrow-icon">&darr;</div>
+        </div>
+        <span class="scroll-label">SCROLL<br>TO EXPLORE</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       2. SERVICES SECTION (EDITORIAL 9-SERVICE CAROUSEL)
+       ========================================================================== -->
+  <section class="services-section" id="services">
+
+    <!-- Top Editorial Quote Strip -->
+    <div class="services-quote-line" aria-label="Services Statement">
+      <span class="srv-quote-item">HAIRCARE</span>
+      <span class="srv-quote-bullet">&bull;</span>
+      <span class="srv-quote-item">SKIN RITUALS</span>
+      <span class="srv-quote-bullet">&bull;</span>
+      <span class="srv-quote-item">SPA &amp; WELLNESS</span>
+    </div>
+
+    <!-- Central Rounded Portrait with Overlapping SERVICES Title -->
+    <div class="services-hero-composition">
+
+      <!-- Left Side Editorial Block (Exact Reference Screenshot Match) -->
+      <div class="srv-side-column srv-side-left">
+        <div class="tw-divider-wrap">
+          <span class="tw-divider-dot"></span>
+          <div class="tw-divider-line"></div>
+          <span class="tw-divider-dot"></span>
+        </div>
+        <div class="srv-side-text-block">
+          <h4 class="srv-side-num">01</h4>
+          <p class="srv-side-desc">Expert care.<br>Bespoke treatments.<br>Signature<br>transformations.</p>
+        </div>
+      </div>
+
+      <!-- Central Rounded Model Frame -->
+      <div class="services-card-frame">
+        <img src="../assets/Service/service-main.png" alt="Zazzle Haute Coiffure Services" class="services-frame-img"
+          loading="eager">
+      </div>
+
+      <!-- Overlapping Stacked Editorial Title (the Signature SERVICES) -->
+      <div class="services-stacked-hero-title" aria-label="the Signature SERVICES">
+        <span class="srv-script-intro">
+          <span class="srv-script-the">the </span><span class="srv-script-sig-dark">S</span><span class="srv-script-signature">ignature</span>
+        </span>
+        <h2 class="services-giant-title" aria-label="SERVICES"><span class="char-dark">S</span><span
+            class="char-dark">E</span><span class="char-dark">R</span><span class="char-dark">V</span><span
+            class="char-light">I</span><span class="char-light">C</span><span class="char-light">E</span><span
+            class="char-light">S</span></h2>
+      </div>
+
+      <!-- Right Side Editorial Block (Exact Reference Screenshot Match) -->
+      <div class="srv-side-column srv-side-right">
+        <div class="srv-side-text-block">
+          <h4 class="srv-side-badge-text">THE SERVICES</h4>
+          <p class="srv-side-desc">Precision care.<br>Artful technique.<br>Individual expression.</p>
+        </div>
+        <div class="tw-divider-wrap">
+          <span class="tw-divider-dot"></span>
+          <div class="tw-divider-line"></div>
+          <span class="tw-divider-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Subtitle Description -->
+    <div class="services-bottom-block">
+      <p class="services-header-desc">
+        A bespoke collection of editorial haute coiffure, precision cuts, and signature transformations.
+      </p>
+    </div>
+
+    <!-- 9-SERVICE EDITORIAL CAROUSEL -->
+    <div class="services-carousel-wrapper">
+
+      <!-- Floating Navigation Buttons -->
+      <button class="srv-nav-btn srv-prev-btn" id="srv-prev-btn" aria-label="Previous Services">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+
+      <button class="srv-nav-btn srv-next-btn" id="srv-next-btn" aria-label="Next Services">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+
+      <!-- Carousel Scroll Track -->
+      <div class="services-carousel-track" id="services-carousel-track">
+
+        <!-- 01: MEN'S HAIRCARE -->
+        <article class="service-card" id="service-mens-haircare">
+          <div class="service-card-top">
+            <div class="service-gold-dash"></div>
+            <span class="service-number">01</span>
+            <h3 class="service-title">MEN’S HAIRCARE</h3>
+            <p class="service-desc">Precision grooming, beard styling & tailored cuts.</p>
+          </div>
+          <div class="service-card-image-wrap">
+            <img src="../assets/Service/ser-card7.png" alt="Men’s Haircare" class="service-card-img" loading="eager">
+          </div>
+        </article>
+
+        <!-- 02: WOMEN'S HAIRCARE -->
+        <article class="service-card" id="service-womens-haircare">
+          <div class="service-card-top">
+            <div class="service-gold-dash"></div>
+            <span class="service-number">02</span>
+            <h3 class="service-title">WOMEN’S HAIRCARE</h3>
+            <p class="service-desc">Precision cuts designed for you.</p>
+          </div>
+          <div class="service-card-image-wrap">
+            <img src="../assets/Service/ser-card2.png" alt="Women’s Haircare" class="service-card-img" loading="eager">
+          </div>
+        </article>
+
+        <!-- 03: HAIR COLOURING -->
+        <article class="service-card" id="service-hair-colouring">
+          <div class="service-card-top">
+            <div class="service-gold-dash"></div>
+            <span class="service-number">03</span>
+            <h3 class="service-title">HAIR COLOURING</h3>
+            <p class="service-desc">Beautiful colour that transforms.</p>
+          </div>
+          <div class="service-card-image-wrap">
+            <img src="../assets/Service/ser-card3.png" alt="Hair Colouring" class="service-card-img" loading="eager">
+          </div>
+        </article>
+
+        <!-- 04: HAIR TREATMENT -->
+        <article class="service-card" id="service-hair-treatment">
+          <div class="service-card-top">
+            <div class="service-gold-dash"></div>
+            <span class="service-number">04</span>
+            <h3 class="service-title">HAIR TREATMENT</h3>
+            <p class="service-desc">Smooth, wavy or curly – we've got you.</p>
+          </div>
+          <div class="service-card-image-wrap">
+            <img src="../assets/Service/ser-card4.png" alt="Hair Treatment" class="service-card-img" loading="eager">
+          </div>
+        </article>
+
+        <!-- 05: HAND & FOOT SPA -->
+        <article class="service-card" id="service-hand-foot-spa">
+          <div class="service-card-top">
+            <div class="service-gold-dash"></div>
+            <span class="service-number">05</span>
+            <h3 class="service-title">HAND & FOOT SPA</h3>
+            <p class="service-desc">Luxury manicures, pedicures & exfoliation.</p>
+          </div>
+          <div class="service-card-image-wrap">
+            <img src="../assets/Service/ser-card8.png" alt="Hand & Foot Spa" class="service-card-img" loading="eager">
+          </div>
+        </article>
+
+        <!-- 06: SKIN CARE -->
+        <article class="service-card" id="service-skin-care">
+          <div class="service-card-top">
+            <div class="service-gold-dash"></div>
+            <span class="service-number">06</span>
+            <h3 class="service-title">SKIN CARE</h3>
+            <p class="service-desc">Revitalizing facials & luminous hydration.</p>
+          </div>
+          <div class="service-card-image-wrap">
+            <img src="../assets/Service/ser-card9.png" alt="Skin Care" class="service-card-img" loading="eager">
+          </div>
+        </article>
+
+        <!-- 07: MASSAGE -->
+        <article class="service-card" id="service-massage">
+          <div class="service-card-top">
+            <div class="service-gold-dash"></div>
+            <span class="service-number">07</span>
+            <h3 class="service-title">MASSAGE</h3>
+            <p class="service-desc">Holistic wellness therapies & tension relief.</p>
+          </div>
+          <div class="service-card-image-wrap">
+            <img src="../assets/Service/ser-card10.png" alt="Massage" class="service-card-img" loading="eager">
+          </div>
+        </article>
+
+        <!-- 08: NAIL CARE -->
+        <article class="service-card" id="service-nail-care">
+          <div class="service-card-top">
+            <div class="service-gold-dash"></div>
+            <span class="service-number">08</span>
+            <h3 class="service-title">NAIL CARE</h3>
+            <p class="service-desc">Artisan nail shaping, gel polish & treatments.</p>
+          </div>
+          <div class="service-card-image-wrap">
+            <img src="../assets/Service/ser-card11.png" alt="Nail Care" class="service-card-img" loading="eager">
+          </div>
+        </article>
+
+        <!-- 09: MAKEUP -->
+        <article class="service-card" id="service-makeup">
+          <div class="service-card-top">
+            <div class="service-gold-dash"></div>
+            <span class="service-number">09</span>
+            <h3 class="service-title">MAKEUP</h3>
+            <p class="service-desc">Timeless beauty & bespoke bridal artistry.</p>
+          </div>
+          <div class="service-card-image-wrap">
+            <img src="../assets/Service/ser-card12.png" alt="Makeup" class="service-card-img" loading="eager">
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Bottom Editorial Statement Block -->
+    <div class="services-footer-block">
+      <h3 class="services-footer-heading">Zazzle Services</h3>
+      <p class="services-footer-desc">
+        At Zazzle Salon, every service is designed with intention — combining expertise, premium products, and
+        personalised care to help you look and feel your best.
+      </p>
+      <a href="../appointment/appointment.html" class="services-footer-cta" id="explore-services-cta">
+        <span class="cta-label">EXPLORE ALL SERVICES</span>
+        <span class="cta-arrow">&rarr;</span>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- ==========================================================================
+       3. THE WORK SECTION (EXACT EDITORIAL REFERENCE RECREATION)
+       ========================================================================== -->
+  <div id="work"></div>
+  <section class="the-work-section" id="portfolio" aria-label="The Work">
+
+    <!-- 1. Top Category Line -->
+    <nav class="tw-category-nav" aria-label="Work Categories">
+      <span class="tw-cat-item">COLOUR</span>
+      <span class="tw-cat-bullet">&bull;</span>
+      <span class="tw-cat-item">CUT</span>
+      <span class="tw-cat-bullet">&bull;</span>
+      <span class="tw-cat-item">TEXTURE</span>
+      <span class="tw-cat-bullet">&bull;</span>
+      <span class="tw-cat-item">TRANSFORMATION</span>
+    </nav>
+
+    <!-- 2. The Work / Craft Hero Composition (With Left & Right Editorial Columns) -->
+    <div class="tw-hero-composition">
+
+      <!-- Left Side Editorial Block -->
+      <div class="tw-side-column tw-side-left">
+        <div class="tw-divider-wrap">
+          <span class="tw-divider-dot"></span>
+          <div class="tw-divider-line"></div>
+          <span class="tw-divider-dot"></span>
+        </div>
+        <div class="tw-side-text-block">
+          <h4 class="tw-side-badge-text">THE CRAFT</h4>
+          <p class="tw-side-desc">Skilled hands.<br>Thoughtful<br>technique.</p>
+        </div>
+      </div>
+
+      <!-- Center Rounded Portrait Frame -->
+      <div class="tw-card-frame">
+        <img src="../assets/THE WORK/Work-main.png" alt="The Work - Zazzle Signature Transformations"
+          class="tw-frame-img">
+      </div>
+
+      <!-- Center Stacked Editorial Typography Overlapping the Portrait (the Beauty CRAFT) -->
+      <div class="tw-stacked-hero-title" aria-label="the Beauty CRAFT">
+        <span class="tw-script-the"><span class="char-light-script">th</span><span class="char-light-script">e</span>
+          <span class="tw-script-beauty">Bea<span class="char-dark-y">u</span><span
+              class="char-dark-y">t</span><span
+              class="char-dark-y">y</span></span></span>
+        <h2 class="tw-giant-title"><span class="char-light">C</span><span class="char-light">R</span><span
+            class="char-dark">A</span><span class="char-dark">F</span><span class="char-dark">T</span></h2>
+      </div>
+
+      <!-- Right Side Editorial Block -->
+      <div class="tw-side-column tw-side-right">
+        <div class="tw-side-text-block">
+          <h4 class="tw-side-badge-num">02</h4>
+          <p class="tw-side-desc">Effortless<br>beauty.<br>Every time.</p>
+        </div>
+        <div class="tw-divider-wrap">
+          <span class="tw-divider-dot"></span>
+          <div class="tw-divider-line"></div>
+          <span class="tw-divider-dot"></span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3. Subtitle Description -->
+    <div class="tw-bottom-block">
+      <p class="tw-description">
+        A collection of our favourite transformations. Real people. Real hair. Remarkable results.
+      </p>
+    </div>
+
+
+    <!-- 4. Five Editorial Project Rows (Cinematic Horizontal Reveal) -->
+    <div class="tw-editorial-rows" id="tw-editorial-rows">
+
+      <!-- PROJECT 01: IMAGE LEFT / TEXT RIGHT -->
+      <div class="tw-editorial-row" id="tw-row-01" data-layout="image-left">
+        <div class="tw-row-image tw-row-poster" data-dir="from-left">
+          <div class="tw-poster-word tw-poster-top">SOFT</div>
+          <div class="tw-poster-img-wrap">
+            <img src="../assets/THE WORK/work-card1.png" alt="Soft Blonde Balayage" class="tw-row-img" loading="eager">
+          </div>
+          <div class="tw-poster-word tw-poster-bottom">BLONDE</div>
+        </div>
+        <div class="tw-row-text" data-dir="from-right">
+          <div class="tw-row-meta">
+            <span class="tw-row-count">01 <em>/ 05</em></span>
+            <span class="tw-row-dash"></span>
+            <span class="tw-row-category">BALAYAGE</span>
+          </div>
+          <h4 class="tw-row-sub">Soft Blonde Balayage</h4>
+          <p class="tw-row-desc">A seamless blend of blonde tones designed to add natural brightness, dimension and
+            effortless movement.</p>
+          <a href="../appointment/appointment.html" class="tw-row-link" id="tw-row-01-link">VIEW TRANSFORMATION
+            &rarr;</a>
+        </div>
+      </div>
+
+
+      <!-- PROJECT 02: TEXT LEFT / IMAGE RIGHT -->
+      <div class="tw-editorial-row" id="tw-row-02" data-layout="text-left">
+        <div class="tw-row-text" data-dir="from-left">
+          <div class="tw-row-meta">
+            <span class="tw-row-count">02 <em>/ 05</em></span>
+            <span class="tw-row-dash"></span>
+            <span class="tw-row-category">GLOSS &amp; TONE</span>
+          </div>
+          <h4 class="tw-row-sub">Caramel Dimension</h4>
+          <p class="tw-row-desc">Warm caramel tones melt through the hair, creating depth, richness and a beautifully
+            luminous finish.</p>
+          <a href="../appointment/appointment.html" class="tw-row-link" id="tw-row-02-link">VIEW TRANSFORMATION
+            &rarr;</a>
+        </div>
+        <div class="tw-row-image tw-row-poster" data-dir="from-right">
+          <div class="tw-poster-word tw-poster-top">CARAMEL</div>
+          <div class="tw-poster-img-wrap">
+            <img src="../assets/THE WORK/work-card2.png" alt="Caramel Dimension" class="tw-row-img" loading="eager">
+          </div>
+          <div class="tw-poster-word tw-poster-bottom">DIMENSION</div>
+        </div>
+      </div>
+
+      <!-- PROJECT 03: IMAGE LEFT / TEXT RIGHT -->
+      <div class="tw-editorial-row" id="tw-row-03" data-layout="image-left">
+        <div class="tw-row-image tw-row-poster" data-dir="from-left">
+          <div class="tw-poster-word tw-poster-top">COPPER</div>
+          <div class="tw-poster-img-wrap">
+            <img src="../assets/THE WORK/work-card3.png" alt="Copper Glow Hair Transformation" class="tw-row-img"
+              loading="eager">
+          </div>
+          <div class="tw-poster-word tw-poster-bottom">GLOW</div>
+        </div>
+        <div class="tw-row-text" data-dir="from-right">
+          <div class="tw-row-meta">
+            <span class="tw-row-count">03 <em>/ 05</em></span>
+            <span class="tw-row-dash"></span>
+            <span class="tw-row-category">CREATIVE COLOUR</span>
+          </div>
+          <h4 class="tw-row-sub">Copper Glow Hair Transformation</h4>
+          <p class="tw-row-desc">Bold yet refined copper tones that bring warmth, vibrancy and a stunning glow to your
+            hair.</p>
+          <a href="../appointment/appointment.html" class="tw-row-link" id="tw-row-03-link">VIEW TRANSFORMATION
+            &rarr;</a>
+        </div>
+      </div>
+
+      <!-- PROJECT 04: TEXT LEFT / IMAGE RIGHT -->
+      <div class="tw-editorial-row" id="tw-row-04" data-layout="text-left">
+        <div class="tw-row-text" data-dir="from-left">
+          <div class="tw-row-meta">
+            <span class="tw-row-count">04 <em>/ 05</em></span>
+            <span class="tw-row-dash"></span>
+            <span class="tw-row-category">DIMENSION &amp; DEPTH</span>
+          </div>
+          <h4 class="tw-row-sub">Lived In Brunette Hair Transformation</h4>
+          <p class="tw-row-desc">A softly lived-in brunette with multi-dimensional tones for a natural, effortless and
+            timeless look.</p>
+          <a href="../appointment/appointment.html" class="tw-row-link" id="tw-row-04-link">VIEW TRANSFORMATION
+            &rarr;</a>
+        </div>
+        <div class="tw-row-image tw-row-poster" data-dir="from-right">
+          <div class="tw-poster-word tw-poster-top">LIVED IN</div>
+          <div class="tw-poster-img-wrap">
+            <img src="../assets/THE WORK/work-card4.png" alt="Lived In Brunette Hair Transformation" class="tw-row-img"
+              loading="eager">
+          </div>
+          <div class="tw-poster-word tw-poster-bottom">BRUNETTE</div>
+        </div>
+      </div>
+
+      <!-- PROJECT 05: IMAGE LEFT / TEXT RIGHT -->
+      <div class="tw-editorial-row" id="tw-row-05" data-layout="image-left">
+        <div class="tw-row-image tw-row-poster" data-dir="from-left">
+          <div class="tw-poster-word tw-poster-top">TEXTURED</div>
+          <div class="tw-poster-img-wrap">
+            <img src="../assets/THE WORK/work-card5.png" alt="Textured Shag" class="tw-row-img" loading="eager">
+          </div>
+          <div class="tw-poster-word tw-poster-bottom">SHAG</div>
+        </div>
+        <div class="tw-row-text" data-dir="from-right">
+          <div class="tw-row-meta">
+            <span class="tw-row-count">05 <em>/ 05</em></span>
+            <span class="tw-row-dash"></span>
+            <span class="tw-row-category">CUT &amp; STYLE</span>
+          </div>
+          <h4 class="tw-row-sub">Textured Shag</h4>
+          <p class="tw-row-desc">A modern shag haircut that delivers movement, texture and effortless cool-girl energy.
+          </p>
+          <a href="../appointment/appointment.html" class="tw-row-link" id="tw-row-05-link">VIEW TRANSFORMATION
+            &rarr;</a>
+        </div>
+      </div>
+
+    </div><!-- /.tw-editorial-rows -->
+
+  </section>
+
+
+  <!-- ==========================================================================
+       4. THE BEAUTY EDIT SECTION (PRODUCTS SHOWCASE)
+       ========================================================================== -->
+  <section class="beauty-edit-section" id="beauty-edit" aria-label="Our Products">
+    <div class="beauty-edit-stage">
+      <img src="../assets/Product/product-main.png" alt="Zazzle Luxury Haircare Products" class="beauty-edit-hero-img"
+        loading="eager">
+
+      <div class="beauty-edit-container">
+        <div class="beauty-edit-content">
+          <span class="beauty-edit-eyebrow">OUR PRODUCTS</span>
+          <h2 class="beauty-edit-title">
+            BEAUTY,<br>
+            CRAFTED WITH<br>
+            <em>INTENTION.</em>
+          </h2>
+          <p class="beauty-edit-desc">
+            Professional formulas. Premium ingredients. Products we trust, use and stand behind &mdash; for hair that
+            feels as good as it looks.
+          </p>
+          <a href="#products-catalog" class="beauty-edit-cta" id="shop-the-edit-btn">
+            <span class="cta-label">SHOP ALL PRODUCTS</span>
+            <span class="cta-arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5. PRODUCT CATALOG CARDS SECTION (THE 4 ESSENTIALS)
+       ========================================================================== -->
+  <section class="products-catalog-section" id="products-catalog" aria-label="Haircare Collection">
+    <div class="products-catalog-container">
+
+      <!-- Top 6-Category Navigation Bar -->
+      <div class="products-cat-nav-bar">
+        <button class="cat-tab-item active" type="button" data-category="hair-care">
+          <span class="cat-num">01</span>
+          <span class="cat-label">HAIR CARE</span>
+        </button>
+        <button class="cat-tab-item" type="button" data-category="scalp-care">
+          <span class="cat-num">02</span>
+          <span class="cat-label">SCALP CARE</span>
+        </button>
+        <button class="cat-tab-item" type="button" data-category="styling">
+          <span class="cat-num">03</span>
+          <span class="cat-label">STYLING</span>
+        </button>
+        <button class="cat-tab-item" type="button" data-category="treatments">
+          <span class="cat-num">04</span>
+          <span class="cat-label">TREATMENTS</span>
+        </button>
+        <button class="cat-tab-item" type="button" data-category="tools">
+          <span class="cat-num">05</span>
+          <span class="cat-label">TOOLS &amp; ACCESSORIES</span>
+        </button>
+        <button class="cat-tab-item" type="button" data-category="skin-care">
+          <span class="cat-num">06</span>
+          <span class="cat-label">SKIN CARE</span>
+        </button>
+      </div>
+
+      <!-- Main Section Content: Left Editorial Block + Right 4 Product Cards Track -->
+      <div class="products-main-layout">
+
+        <!-- Left Editorial Feature Text -->
+        <div class="products-left-block">
+          <span class="products-left-eyebrow" id="products-left-eyebrow">HAIR CARE</span>
+          <h3 class="products-main-title" id="products-main-title">
+            THE FOUNDATION<br>
+            OF <em>BEAUTIFUL HAIR.</em>
+          </h3>
+          <p class="products-main-desc" id="products-main-desc">
+            From cleansers to conditioners, our hair care essentials are formulated to nourish, protect and enhance
+            every strand.
+          </p>
+          <a href="../appointment/appointment.html" class="products-view-all-link" id="products-view-all-link">
+            <span class="link-text">VIEW ALL HAIR CARE</span>
+            <span class="link-arrow">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Right Product Cards Carousel Track -->
+        <div class="products-cards-wrapper">
+          <div class="products-cards-track" id="products-cards-track">
+
+            <!-- Card 01: Hydrate Shampoo -->
+            <article class="product-card" id="product-card-01">
+              <div class="product-card-media">
+                <img src="../assets/Product/product-01.png" alt="Hydrate Shampoo" class="product-card-img"
+                  loading="eager">
+                <button class="product-quick-btn" aria-label="Quick Add Hydrate Shampoo" type="button">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <line x1="6" y1="1" x2="6" y2="11"></line>
+                    <line x1="1" y1="6" x2="11" y2="6"></line>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-card-info">
+                <h4 class="product-card-title">HYDRATE SHAMPOO</h4>
+                <div class="product-card-price">&#8377; 1,450</div>
+              </div>
+            </article>
+
+            <!-- Card 02: Nourish Conditioner -->
+            <article class="product-card" id="product-card-02">
+              <div class="product-card-media">
+                <img src="../assets/Product/product-02.png" alt="Nourish Conditioner" class="product-card-img"
+                  loading="eager">
+                <button class="product-quick-btn" aria-label="Quick Add Nourish Conditioner" type="button">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <line x1="6" y1="1" x2="6" y2="11"></line>
+                    <line x1="1" y1="6" x2="11" y2="6"></line>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-card-info">
+                <h4 class="product-card-title">NOURISH CONDITIONER</h4>
+                <div class="product-card-price">&#8377; 1,450</div>
+              </div>
+            </article>
+
+            <!-- Card 03: Intense Repair Mask -->
+            <article class="product-card" id="product-card-03">
+              <div class="product-card-media">
+                <img src="../assets/Product/product-03.png" alt="Intense Repair Mask" class="product-card-img"
+                  loading="eager">
+                <button class="product-quick-btn" aria-label="Quick Add Intense Repair Mask" type="button">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <line x1="6" y1="1" x2="6" y2="11"></line>
+                    <line x1="1" y1="6" x2="11" y2="6"></line>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-card-info">
+                <h4 class="product-card-title">INTENSE REPAIR MASK</h4>
+                <div class="product-card-price">&#8377; 1,950</div>
+              </div>
+            </article>
+
+            <!-- Card 04: Silk Oil Serum -->
+            <article class="product-card" id="product-card-04">
+              <div class="product-card-media">
+                <img src="../assets/Product/product-04.png" alt="Silk Oil Serum" class="product-card-img"
+                  loading="eager">
+                <button class="product-quick-btn" aria-label="Quick Add Silk Oil Serum" type="button">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <line x1="6" y1="1" x2="6" y2="11"></line>
+                    <line x1="1" y1="6" x2="11" y2="6"></line>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-card-info">
+                <h4 class="product-card-title">SILK OIL SERUM</h4>
+                <div class="product-card-price">&#8377; 1,650</div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Circular Floating Prev & Next Navigation Buttons -->
+          <button class="prod-track-nav-btn prod-track-prev-btn" id="prod-track-prev-btn" aria-label="Previous Products"
+            type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button class="prod-track-nav-btn prod-track-next-btn" id="prod-track-next-btn" aria-label="Next Products"
+            type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- ==========================================================================
+       GLOBAL EDITORIAL LUXURY FOOTER
+       ========================================================================== -->
+  <footer class="editorial-footer" id="footer" aria-label="Zazzle Salon Footer">
+    <div class="footer-container">
+
+      <!-- TOP MAIN ROW: Brand, Nav Columns, Stay Inspired -->
+      <div class="footer-top-grid">
+
+        <!-- Column 1: Brand & Tagline -->
+        <div class="footer-brand-col">
+          <a href="home.html" class="footer-brand-logo-link">
+            <img src="../assets/logo-zazzle-transparent.png" alt="ZAZZLE" class="footer-brand-logo-img">
+          </a>
+          <div class="footer-gold-dash"></div>
+          <h3 class="footer-brand-tagline">
+            CRAFTED TO MAKE<br>
+            <span class="tagline-italic">YOU UNFORGETTABLE.</span>
+          </h3>
+          <p class="footer-brand-desc">
+            Where artistry, science and style come together to create your signature look.
+          </p>
+        </div>
+
+        <!-- Column 2: EXPLORE -->
+        <div class="footer-nav-col">
+          <h4 class="footer-col-title">EXPLORE</h4>
+          <ul class="footer-links-list">
+            <li><a href="#portfolio">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#services">Products</a></li>
+            <li><a href="#journal">The Journal</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: SERVICES -->
+        <div class="footer-nav-col">
+          <h4 class="footer-col-title">SERVICES</h4>
+          <ul class="footer-links-list">
+            <li><a href="#services">Cut</a></li>
+            <li><a href="#services">Colour</a></li>
+            <li><a href="#services">Styling</a></li>
+            <li><a href="#services">Treatments</a></li>
+            <li><a href="#services">Bridal</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: INFORMATION -->
+        <div class="footer-nav-col">
+          <h4 class="footer-col-title">INFORMATION</h4>
+          <ul class="footer-links-list">
+            <li><a href="../appointment/appointment.html">Book Appointment</a></li>
+            <li><a href="#locations">Our Locations</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 5: STAY INSPIRED & NEWSLETTER -->
+        <div class="footer-newsletter-col">
+          <h4 class="footer-col-title">STAY INSPIRED</h4>
+          <p class="newsletter-sub">
+            Subscribe to our journal and be the first to know about trends, offers and exclusive updates.
+          </p>
+          <form class="footer-email-form" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Enter your email" class="footer-email-input" required
+              aria-label="Enter your email">
+            <button type="submit" class="footer-email-btn" aria-label="Submit Email">→</button>
+          </form>
+          <a href="../appointment/appointment.html" class="footer-book-btn">
+            <span>BOOK AN APPOINTMENT</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- MIDDLE ROW: Locations & Contact -->
+      <div class="footer-locations-grid" id="locations">
+
+        <div class="loc-header-col">
+          <span class="loc-tag">OUR<br>LOCATIONS</span>
+        </div>
+
+        <div class="loc-item-col">
+          <h5 class="loc-name">RACE COURSE<br><span>COIMBATORE</span></h5>
+          <p class="loc-addr">123, Trichy Road,<br>Coimbatore 641018</p>
+          <a href="https://maps.google.com/?q=Race+Course+Trichy+Road+Coimbatore" target="_blank" rel="noopener"
+            class="loc-map-link">VIEW ON MAP</a>
+        </div>
+
+        <div class="loc-item-col">
+          <h5 class="loc-name">RS PURAM<br><span>COIMBATORE</span></h5>
+          <p class="loc-addr">72, R.S. Puram,<br>Coimbatore 641002</p>
+          <a href="https://maps.google.com/?q=RS+Puram+Coimbatore" target="_blank" rel="noopener"
+            class="loc-map-link">VIEW ON MAP</a>
+        </div>
+
+        <div class="loc-item-col">
+          <h5 class="loc-name">PEELAMEDU<br><span>COIMBATORE</span></h5>
+          <p class="loc-addr">7, Avinashi Road,<br>Coimbatore 641004</p>
+          <a href="https://maps.google.com/?q=Avinashi+Road+Peelamedu+Coimbatore" target="_blank" rel="noopener"
+            class="loc-map-link">VIEW ON MAP</a>
+        </div>
+
+        <div class="loc-item-col">
+          <h5 class="loc-name">TIRUPUR<br><span>MAIN BRANCH</span></h5>
+          <p class="loc-addr">15, Palladam Road,<br>Tirupur 641601</p>
+          <a href="https://maps.google.com/?q=Palladam+Road+Tirupur" target="_blank" rel="noopener"
+            class="loc-map-link">VIEW ON MAP</a>
+        </div>
+
+        <div class="loc-contact-col">
+          <div class="contact-entry">
+            <span class="contact-icon">📞</span>
+            <a href="tel:+918870666677" class="contact-val">+91 88706 66677</a>
+          </div>
+          <div class="contact-entry">
+            <span class="contact-icon">✉️</span>
+            <a href="mailto:hello@zazzle.co.in" class="contact-val">hello@zazzle.co.in</a>
+          </div>
+          <div class="contact-entry">
+            <span class="contact-icon">🕒</span>
+            <div class="contact-val">
+              <span>10:00 AM – 8:00 PM</span>
+              <span class="contact-sub">(All Days)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM ROW: Copyright, Legal, Social Links -->
+      <div class="footer-bottom-bar">
+        <div class="footer-copy">
+          &copy; 2024 ZAZZLE. ALL RIGHTS RESERVED.
+        </div>
+        <div class="footer-legal-links">
+          <a href="#privacy">PRIVACY POLICY</a>
+          <span class="legal-divider">|</span>
+          <a href="#terms">TERMS &amp; CONDITIONS</a>
+          <span class="legal-divider">|</span>
+          <a href="#cookies">COOKIE POLICY</a>
+        </div>
+        <div class="footer-social-wrap">
+          <span class="social-label">FOLLOW US</span>
+          <div class="social-icons">
+            <a href="https://instagram.com/zazzlesalon" target="_blank" rel="noopener" aria-label="Instagram"
+              class="social-icon-link">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://facebook.com/zazzlesalon" target="_blank" rel="noopener" aria-label="Facebook"
+              class="social-icon-link">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="https://pinterest.com/zazzlesalon" target="_blank" rel="noopener" aria-label="Pinterest"
+              class="social-icon-link">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="9" x2="12" y2="15"></line>
+                <path
+                  d="M12 2a10 10 0 0 0-3.6 19.3c.3-.3.6-.8.8-1.5l1-4.2s-.2-.5-.2-1.2c0-1.2.7-2 1.5-2 .7 0 1 .5 1 1.2 0 .7-.5 1.8-.7 2.8-.2.9.5 1.6 1.3 1.6 1.6 0 2.8-1.7 2.8-4.2 0-2.2-1.6-3.8-3.9-3.8-2.6 0-4.2 2-4.2 4 0 .8.3 1.6.7 2 .1.1.1.2 0 .4l-.3 1.1c-.1.2-.2.3-.4.2-1.5-.7-2.4-2.8-2.4-4.5 0-3.7 2.7-7 7.7-7 4 0 7.2 2.9 7.2 6.8 0 4-2.5 7.3-6 7.3-1.2 0-2.3-.6-2.7-1.3l-.7 2.8c-.3 1-1 2.3-1.5 3.1A10 10 0 1 0 12 2z">
+                </path>
+              </svg>
+            </a>
+            <a href="https://youtube.com/zazzlesalon" target="_blank" rel="noopener" aria-label="YouTube"
+              class="social-icon-link">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z">
+                </path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Dynamic Navbar Script -->
+  <script src="../components/navbar.js?v=7"></script>
+
+  <!-- Services Carousel Interactive Floating Controller -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const srvTrack = document.getElementById('services-carousel-track');
+      const srvPrevBtn = document.getElementById('srv-prev-btn');
+      const srvNextBtn = document.getElementById('srv-next-btn');
+
+      if (srvTrack && srvPrevBtn && srvNextBtn) {
+        const cards = Array.from(srvTrack.querySelectorAll('.service-card'));
+
+        const getScrollStep = () => {
+          const card = cards[0];
+          if (!card) return 320;
+          const gap = parseFloat(getComputedStyle(srvTrack).gap) || 24;
+          return card.offsetWidth + gap;
+        };
+
+        // Dynamic Floating Wave Physics on Scroll/Motion
+        let isTicking = false;
+        const updateFloatingWave = () => {
+          const trackRect = srvTrack.getBoundingClientRect();
+          const trackCenter = trackRect.left + trackRect.width / 2;
+
+          cards.forEach((card) => {
+            const cardRect = card.getBoundingClientRect();
+            const cardCenter = cardRect.left + cardRect.width / 2;
+            const distFromCenter = (cardCenter - trackCenter) / (trackRect.width / 2);
+            const clampedDist = Math.max(-1.5, Math.min(1.5, distFromCenter));
+
+            // Dynamic wave lift & tilt
+            const waveFloat = Math.sin(clampedDist * Math.PI) * 14;
+            const waveTilt = clampedDist * -1.8;
+
+            card.style.setProperty('--scroll-float', `${waveFloat.toFixed(2)}px`);
+            card.style.setProperty('--scroll-tilt', `${waveTilt.toFixed(2)}deg`);
+          });
+
+          // Arrow opacity
+          srvPrevBtn.style.opacity = srvTrack.scrollLeft <= 10 ? '0.35' : '1';
+          const maxScroll = srvTrack.scrollWidth - srvTrack.clientWidth;
+          srvNextBtn.style.opacity = srvTrack.scrollLeft >= maxScroll - 10 ? '0.35' : '1';
+
+          isTicking = false;
+        };
+
+        const onScroll = () => {
+          if (!isTicking) {
+            requestAnimationFrame(updateFloatingWave);
+            isTicking = true;
+          }
+        };
+
+        srvTrack.addEventListener('scroll', onScroll, { passive: true });
+
+        // Smooth Custom Animated Sliding with Floating Momentum (Stutter-Free)
+        let activeAnimId = null;
+
+        const smoothSlideTo = (targetLeft, duration = 450) => {
+          if (activeAnimId) cancelAnimationFrame(activeAnimId);
+
+          const startLeft = srvTrack.scrollLeft;
+          const distance = targetLeft - startLeft;
+          if (Math.abs(distance) < 2) return;
+
+          const startTime = performance.now();
+          const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+          const animate = (now) => {
+            const elapsed = (now - startTime) / duration;
+            if (elapsed < 1) {
+              const progress = easeOutCubic(elapsed);
+              srvTrack.scrollLeft = startLeft + distance * progress;
+              activeAnimId = requestAnimationFrame(animate);
+            } else {
+              srvTrack.scrollLeft = targetLeft;
+              activeAnimId = null;
+            }
+          };
+
+          activeAnimId = requestAnimationFrame(animate);
+        };
+
+        srvPrevBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const step = getScrollStep();
+          const target = Math.max(0, srvTrack.scrollLeft - step);
+          smoothSlideTo(target);
+        });
+
+        srvNextBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const step = getScrollStep();
+          const maxScroll = srvTrack.scrollWidth - srvTrack.clientWidth;
+          const target = Math.min(maxScroll, srvTrack.scrollLeft + step);
+          smoothSlideTo(target);
+        });
+
+        // Initialize wave on load and window resize
+        updateFloatingWave();
+        window.addEventListener('resize', updateFloatingWave, { passive: true });
+      }
+    });
+  </script>
+
+  <!-- ================================================================
+       CINEMATIC EDITORIAL REVEAL — Lenis + GSAP + ScrollTrigger
+       THE WORK: 5 project rows slide in from opposite viewport edges
+       ================================================================ -->
+  <script>
+    (function () {
+      function initCinematicReveal() {
+        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof Lenis === 'undefined') {
+          setTimeout(initCinematicReveal, 80);
+          return;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // ── 0. Hero → Services Physical Vertical Travel Typography Transition ──
+        const heroCanvas = document.querySelector('.hero-canvas');
+        const servicesSection = document.querySelector('.services-section');
+        const servicesTitle = document.querySelector('.services-stacked-hero-title') || document.querySelector('.services-giant-title');
+        const servicesPortrait = document.querySelector('.services-card-frame');
+        const servicesQuote = document.querySelector('.services-quote-line');
+        const servicesDesc = document.querySelector('.services-bottom-block');
+        const servicesCarousel = document.querySelector('.services-carousel-wrapper');
+        const servicesLightChars = document.querySelectorAll('.services-giant-title .char-light, .srv-script-signature');
+        const srvSideLeft = document.querySelector('.services-hero-composition .srv-side-left');
+        const srvSideRight = document.querySelector('.services-hero-composition .srv-side-right');
+
+        if (heroCanvas && servicesSection && servicesTitle && servicesPortrait) {
+
+          // Set all letters to 100% BLACK initially while traveling!
+          if (servicesLightChars.length > 0) {
+            gsap.set(servicesLightChars, { color: '#111111', textShadow: 'none' });
+          }
+
+          // STAGE 1: Unpinned Entrance Trigger (Starts at 25% Section Entry: top 85%)
+          // Moves SERVICES from y=65vh (bottom fold) to y=15vh (viewport center) at ALWAYS HUGE scale (3.2x)
+          gsap.fromTo(servicesTitle,
+            { y: '65vh', scale: 3.2, opacity: 1.0, transformOrigin: 'center center' },
+            {
+              y: '15vh',
+              scale: 3.2,
+              opacity: 1.0,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: servicesSection,
+                start: 'top 85%',   // Starts immediately as soon as Section 2 enters 25% into viewport!
+                end: 'top top',
+                scrub: 1.0,
+                invalidateOnRefresh: true,
+              }
+            }
+          );
+
+          // Hide carousel cards initially during Stage 1
+          if (servicesCarousel) {
+            gsap.set(servicesCarousel, { opacity: 0, y: 60, willChange: 'transform, opacity' });
+          }
+
+          // STAGE 2: Master Pinned Timeline (Starts when Section 2 reaches top top)
+          // Contracts SERVICES post-center (3.2x -> 1.0x) and reveals portrait & content
+          const srvTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: servicesSection,
+              pin: true,
+              start: 'top top',
+              end: '+=200%',
+              scrub: 1.0,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            }
+          });
+
+          // INITIAL STATE FOR STAGE 2
+          srvTl.set(servicesPortrait, {
+            y: '30vh',
+            x: '175px',
+            scale: 0.85,
+            opacity: 0,
+            willChange: 'transform, opacity'
+          })
+            .set([servicesQuote, servicesDesc, srvSideLeft, srvSideRight], {
+              opacity: 0,
+              y: 35,
+              willChange: 'transform, opacity'
+            });
+
+          if (servicesLightChars.length > 0) {
+            srvTl.set(servicesLightChars, { color: '#111111', textShadow: 'none' });
+          }
+
+          if (servicesCarousel) {
+            srvTl.set(servicesCarousel, { opacity: 0, y: 60, willChange: 'transform, opacity' });
+          }
+
+          srvTl.set(heroCanvas, {
+            scale: 1,
+            opacity: 1,
+            borderRadius: '0px'
+          });
+
+          // 1. Hero section zooms out & dims slightly (0% -> 40%)
+          srvTl.to(heroCanvas, {
+            scale: 0.88,
+            opacity: 0.15,
+            borderRadius: '32px',
+            duration: 0.40,
+            ease: 'none'
+          }, 0);
+
+          // 2. Physical Upward Travel BEFORE CENTER (0% -> 40% of pinned stage)
+          // Continue moving SERVICES through center (15vh -> 8vh) while STILL HUGE (3.2x)
+          srvTl.to(servicesTitle, {
+            y: '8vh',
+            scale: 3.2,
+            duration: 0.40,
+            ease: 'none'
+          }, 0);
+
+          // 3. Gradual Scale Contraction AFTER CROSSING CENTER (40% -> 80% of pinned stage)
+          // Scale: 3.2x (at center) -> 0.86x (slightly reduced refined final header position)
+          // Position: 8vh -> 0px (lands at exact static header position)
+          srvTl.to(servicesTitle, {
+            y: '0px',
+            scale: 0.86,
+            duration: 0.40,
+            ease: 'none'
+          }, 0.40);
+
+          // 4. Services Portrait rises from below & reveals (45% -> 80%)
+          srvTl.to(servicesPortrait, {
+            y: '0px',
+            x: '175px',
+            scale: 1.0,
+            opacity: 1.0,
+            duration: 0.35,
+            ease: 'none'
+          }, 0.45);
+
+          // 5. Quote strip & Subtitle description & Side Blocks fade into place (60% -> 82%)
+          srvTl.to([servicesQuote, servicesDesc, srvSideLeft, srvSideRight], {
+            opacity: 1.0,
+            y: 0,
+            duration: 0.22,
+            ease: 'none'
+          }, 0.60);
+
+          // 6. ONLY AFTER TEXT LANDS IN FINAL POSITION (72% -> 84%): Transition Overlapping Letters to White!
+          if (servicesLightChars.length > 0) {
+            srvTl.to(servicesLightChars, {
+              color: '#FFFFFF',
+              textShadow: '0 4px 18px rgba(0, 0, 0, 0.45)',
+              duration: 0.12,
+              ease: 'none'
+            }, 0.72);
+          }
+
+          // 7. ONLY AFTER TYPOGRAPHY ANIMATION & COLOR TRANSITION COMPLETED (84% -> 100%): Reveal Service Cards!
+          if (servicesCarousel) {
+            srvTl.to(servicesCarousel, {
+              opacity: 1.0,
+              y: 0,
+              duration: 0.16,
+              ease: 'none'
+            }, 0.84);
+          }
+        }
+
+        const rows = document.querySelectorAll('.tw-editorial-row');
+
+        // ── 1. Lenis smooth scroll — driven ONLY by GSAP ticker ─────────
+        const lenis = new Lenis({
+          duration: 1.3,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 0.85,
+        });
+
+        // Single driver: GSAP ticker → Lenis (do NOT also use requestAnimationFrame)
+        gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+
+        // Tell ScrollTrigger about every Lenis scroll event
+        lenis.on('scroll', () => { ScrollTrigger.update(); });
+
+        // Intercept downward wheel flings on Hero Section to clamp to Section 2 (prevent skipping to Section 3)
+        let isHeroScrolling = false;
+        window.addEventListener('wheel', (e) => {
+          if (e.deltaY > 5 && window.scrollY < (heroCanvas.offsetHeight - 100) && !isHeroScrolling) {
+            isHeroScrolling = true;
+            lenis.scrollTo(servicesSection, {
+              offset: -20,
+              duration: 0.75,
+              easing: (t) => 1 - Math.pow(1 - t, 3),
+              onComplete: () => {
+                setTimeout(() => { isHeroScrolling = false; }, 200);
+              }
+            });
+          }
+        }, { passive: true });
+
+        // ── 2. Travel distance per breakpoint ──────────────────────────
+        function vwPx(vw) {
+          return (window.innerWidth * vw) / 100;
+        }
+
+        function getTravelVw() {
+          const w = window.innerWidth;
+          if (w <= 640) return 75;   // mobile
+          if (w <= 1024) return 90;   // tablet
+          return 115;                 // desktop
+        }
+
+        // ── 3. Animate each row ─────────────────────────────────────────
+        rows.forEach((row) => {
+          const imgEl = row.querySelector('.tw-row-image');
+          const textEl = row.querySelector('.tw-row-text');
+          if (!imgEl || !textEl) return;
+
+          const imgDir = imgEl.getAttribute('data-dir');   // from-left | from-right
+          const textDir = textEl.getAttribute('data-dir');
+
+          const dist = vwPx(getTravelVw()); // pixels to travel
+
+          // Use gsap.from() — define FROM state, animate TO current position (0)
+          // Image (slightly faster, leads the entrance)
+          gsap.from(imgEl, {
+            x: imgDir === 'from-left' ? -dist : dist,
+            ease: 'power3.out',
+            duration: 1.4,
+            scrollTrigger: {
+              trigger: row,
+              start: 'top 88%',
+              end: 'top 18%',
+              scrub: 1.6,
+            }
+          });
+
+          // Text (small stagger — slightly behind image)
+          gsap.from(textEl, {
+            x: textDir === 'from-left' ? -dist : dist,
+            ease: 'power3.out',
+            duration: 1.4,
+            delay: 0.1,
+            scrollTrigger: {
+              trigger: row,
+              start: 'top 85%',
+              end: 'top 15%',
+              scrub: 1.6,
+            }
+          });
+        });
+
+        // ── 4. Refresh on resize ─────────────────────────────────────────
+        window.addEventListener('resize', () => { ScrollTrigger.refresh(); }, { passive: true });
+      }
+
+      // Run after DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCinematicReveal);
+      } else {
+        initCinematicReveal();
+      }
+    })();
+  </script>
+
+  <!-- Category-Based Product Showcase Module -->
+  <script src="products-showcase.js"></script>
+</body>
+
+</html>
