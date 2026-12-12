@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haulodevelopment-web.github.io/ZAZZLE-ORG/sitemap.xml

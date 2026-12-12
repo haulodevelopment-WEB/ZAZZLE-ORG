@@ -1049,6 +1049,79 @@ html, body {
   background-color: var(--color-gold);
 }
 
+/* --- STEP 06: CUSTOMER DETAILS FORM --- */
+.details-form-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.details-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.details-field-full {
+  grid-column: 1 / -1;
+}
+
+.details-label {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted, #6b655c);
+}
+
+.details-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1px solid rgba(20, 20, 20, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #141414;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.details-input:focus {
+  border-color: var(--color-gold, #b89758);
+  background: #ffffff;
+}
+
+.details-textarea {
+  resize: vertical;
+  min-height: 54px;
+}
+
+.booking-error-msg {
+  grid-column: 1 / -1;
+  padding: 10px 14px;
+  background: rgba(180, 45, 45, 0.08);
+  border-left: 3px solid #b42d2d;
+  color: #8f1d1d;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.time-slot-btn.is-booked,
+.time-slot-btn:disabled {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .details-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* --- RESPONSIVE DESIGN --- */
 @media (max-width: 1024px) {
   html, body {

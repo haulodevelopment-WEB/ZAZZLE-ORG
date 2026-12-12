@@ -481,3 +481,22 @@ a.contact-val:hover {
     gap: 12px;
   }
 }
+
+.footer-newsletter-status {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  min-height: 16px;
+}
+
+.footer-newsletter-status.is-success {
+  color: #b89758;
+}
+
+.footer-newsletter-status.is-info {
+  color: #d6c5a3;
+}
+
+.footer-newsletter-status.is-error {
+  color: #e07a7a;
+}

@@ -7,6 +7,9 @@
   <title>ZAZZLE SALON | Haute Coiffure & Luxury Beauty</title>
   <meta name="description"
     content="Where artistry, science and care come together to create looks that are distinctly you. Recreate your signature style at Zazzle Salon.">
+  <meta property="og:title" content="ZAZZLE SALON | Haute Coiffure & Luxury Beauty">
+  <meta property="og:description" content="Where artistry, science and care come together to create looks that are distinctly you. Recreate your signature style at Zazzle Salon.">
+  <meta property="og:type" content="website">
 
   <!-- Favicon / Web Page URL Icon -->
   <link rel="icon" type="image/png" href="../assets/Z logo.png">
@@ -905,6 +908,7 @@
 
     <!-- ======= NAVIGATION BAR (injected by navbar-inject.js) ======= -->
     <div id="navbar-placeholder"></div>
+    <script src="../components/api-config.js?v=1"></script>
     <script src="../components/navbar-inject.js?v=8"></script>
 
     <!-- ======= HERO STAGE ======= -->
@@ -1617,7 +1621,7 @@
           <ul class="footer-links-list">
             <li><a href="#portfolio">Work</a></li>
             <li><a href="#services">Services</a></li>
-            <li><a href="#services">Products</a></li>
+            <li><a href="#products-catalog">Products</a></li>
             <li><a href="#journal">The Journal</a></li>
             <li><a href="#about">About Us</a></li>
           </ul>
@@ -1653,11 +1657,12 @@
           <p class="newsletter-sub">
             Subscribe to our journal and be the first to know about trends, offers and exclusive updates.
           </p>
-          <form class="footer-email-form" onsubmit="event.preventDefault();">
+          <form class="footer-email-form">
             <input type="email" placeholder="Enter your email" class="footer-email-input" required
               aria-label="Enter your email">
             <button type="submit" class="footer-email-btn" aria-label="Submit Email">→</button>
           </form>
+          <p class="footer-newsletter-status" aria-live="polite"></p>
           <a href="../appointment/appointment.html" class="footer-book-btn">
             <span>BOOK AN APPOINTMENT</span>
             <span class="btn-arrow">→</span>
@@ -1778,9 +1783,6 @@
 
     </div>
   </footer>
-
-  <!-- Dynamic Navbar Script -->
-  <script src="../components/navbar.js?v=7"></script>
 
   <!-- Services Carousel Interactive Floating Controller -->
   <script>

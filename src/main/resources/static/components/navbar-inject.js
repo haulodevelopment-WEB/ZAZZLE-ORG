@@ -284,6 +284,112 @@
         l.addEventListener('click', () => toggleDrawer(false));
       });
     }
+
+    // Scroll Spy for on-page sections (#hero, #services, #portfolio, #journal, #about)
+    const navLinks = document.querySelectorAll('.nav-link');
+    const trackedSections = document.querySelectorAll('section[id], div.hero-canvas, div.hero-stage');
+    if (trackedSections.length > 0 && navLinks.length > 0) {
+      const spyHandler = () => {
+        const scrollPosition = window.scrollY + 120;
+        let currentSectionId = '';
+
+        trackedSections.forEach(section => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          const id = section.getAttribute('id');
+          if (id && scrollPosition >= top && scrollPosition < top + height) {
+            currentSectionId = id;
+          }
+        });
+
+        if (window.scrollY < 100) {
+          currentSectionId = 'home';
+        }
+
+        if (currentSectionId) {
+          let matchedLink = null;
+          if (currentSectionId === 'home' || currentSectionId === 'hero') {
+            matchedLink = Array.from(navLinks).find(l => {
+              const page = l.getAttribute('data-page') || '';
+              const href = l.getAttribute('href') || '';
+              return page === 'home' || href.endsWith('/home.html') || href === 'home.html' || href === '#hero' || href === '#';
+            });
+          } else {
+            matchedLink = Array.from(navLinks).find(l => {
+              const href = l.getAttribute('href') || '';
+              const page = l.getAttribute('data-page') || '';
+              return href === `#${currentSectionId}` || href.endsWith(`#${currentSectionId}`) || page === currentSectionId;
+            });
+          }
+
+          if (matchedLink) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            matchedLink.classList.add('active');
+          }
+        }
+      };
+
+      window.addEventListener('scroll', spyHandler, { passive: true });
+      spyHandler();
+    }
+
+    // Footer Newsletter Form -> Spring Boot API (/api/newsletter/subscribe)
+    document.querySelectorAll('.footer-email-form').forEach(form => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailInput = form.querySelector('.footer-email-input');
+        const submitBtn = form.querySelector('.footer-email-btn');
+        const statusEl = form.parentElement ? form.parentElement.querySelector('.footer-newsletter-status') : null;
+        if (!emailInput) return;
+
+        const email = emailInput.value.trim();
+        if (!email) return;
+
+        const cfg = window.ZAZZLE_CONFIG;
+        if (!cfg || !cfg.isConfigured()) {
+          if (statusEl) {
+            statusEl.textContent = 'Newsletter service is currently unavailable. Please contact +91 88706 66677.';
+            statusEl.className = 'footer-newsletter-status is-error';
+          }
+          return;
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (statusEl) {
+          statusEl.textContent = '';
+          statusEl.className = 'footer-newsletter-status';
+        }
+
+        try {
+          const res = await fetch(cfg.apiUrl('/api/newsletter/subscribe'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            emailInput.value = '';
+            if (statusEl) {
+              statusEl.textContent = data.message || 'Thank you for subscribing to The Journal.';
+              statusEl.classList.add('is-success');
+            }
+          } else {
+            const firstErr = data.errors ? Object.values(data.errors)[0] : null;
+            if (statusEl) {
+              statusEl.textContent = firstErr || data.message || 'Unable to subscribe right now.';
+              statusEl.classList.add(res.status === 409 ? 'is-info' : 'is-error');
+            }
+          }
+        } catch (_) {
+          if (statusEl) {
+            statusEl.textContent = 'Newsletter service is currently unreachable. Please try again later.';
+            statusEl.classList.add('is-error');
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    });
   }
 
   // Run setup after injection is complete

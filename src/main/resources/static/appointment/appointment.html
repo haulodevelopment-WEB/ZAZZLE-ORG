@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZAZZLE SALON | Book Your Appointment</title>
   <meta name="description" content="Your time. Our expertise. Book bespoke salon, hair styling, colour, and luxury beauty treatments at Zazzle Salon.">
+  <meta property="og:title" content="ZAZZLE SALON | Book Your Appointment">
+  <meta property="og:description" content="Your time. Our expertise. Book bespoke salon, hair styling, colour, and luxury beauty treatments at Zazzle Salon.">
+  <meta property="og:type" content="website">
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../assets/Z logo.png">
@@ -23,6 +26,7 @@
 
   <!-- NAVIGATION BAR (injected by navbar-inject.js) -->
   <div id="navbar-placeholder"></div>
+  <script src="../components/api-config.js?v=1"></script>
   <script src="../components/navbar-inject.js"></script>
 
   <!-- 2. MAIN BOOKING WORKSPACE -->
@@ -282,12 +286,40 @@
         </div>
 
         <div class="time-slots-row">
-          <button class="time-slot-btn" data-time="10:00 AM">10:00 AM</button>
-          <button class="time-slot-btn active" data-time="11:30 AM">11:30 AM</button>
-          <button class="time-slot-btn" data-time="01:00 PM">01:00 PM</button>
-          <button class="time-slot-btn" data-time="02:30 PM">02:30 PM</button>
-          <button class="time-slot-btn" data-time="04:00 PM">04:00 PM</button>
-          <button class="time-slot-btn" data-time="05:30 PM">05:30 PM</button>
+          <button class="time-slot-btn" data-time="10:00 AM" type="button">10:00 AM</button>
+          <button class="time-slot-btn active" data-time="11:30 AM" type="button">11:30 AM</button>
+          <button class="time-slot-btn" data-time="01:00 PM" type="button">01:00 PM</button>
+          <button class="time-slot-btn" data-time="02:30 PM" type="button">02:30 PM</button>
+          <button class="time-slot-btn" data-time="04:00 PM" type="button">04:00 PM</button>
+          <button class="time-slot-btn" data-time="05:30 PM" type="button">05:30 PM</button>
+        </div>
+      </div>
+
+      <!-- STEP 06: YOUR DETAILS -->
+      <div class="booking-step" id="step-details">
+        <div class="step-label-col">
+          <span class="step-num">06</span>
+          <span class="step-title">YOUR<br>DETAILS</span>
+        </div>
+
+        <div class="details-form-grid">
+          <div class="details-field">
+            <label for="customer-name" class="details-label">FULL NAME *</label>
+            <input type="text" id="customer-name" class="details-input" placeholder="e.g. Aanya Sharma" maxlength="120" required>
+          </div>
+          <div class="details-field">
+            <label for="customer-phone" class="details-label">PHONE NUMBER *</label>
+            <input type="tel" id="customer-phone" class="details-input" placeholder="e.g. +91 98765 43210" maxlength="25" required>
+          </div>
+          <div class="details-field details-field-full">
+            <label for="customer-email" class="details-label">EMAIL ADDRESS *</label>
+            <input type="email" id="customer-email" class="details-input" placeholder="e.g. aanya@example.com" maxlength="160" required>
+          </div>
+          <div class="details-field details-field-full">
+            <label for="customer-notes" class="details-label">STYLING NOTES (OPTIONAL)</label>
+            <textarea id="customer-notes" class="details-input details-textarea" rows="2" maxlength="500" placeholder="Any preferences, hair history, or special requests..."></textarea>
+          </div>
+          <div id="booking-error-msg" class="booking-error-msg" role="alert" aria-live="polite" hidden></div>
         </div>
       </div>
 
@@ -344,6 +376,7 @@
         Thank you for reserving with ZAZZLE Salon. Your bespoke session has been booked.
       </p>
       <div class="modal-details-card">
+        <div class="detail-row"><span>Reference</span><strong id="modal-reference">—</strong></div>
         <div class="detail-row"><span>Service</span><strong id="modal-service">CUT</strong></div>
         <div class="detail-row"><span>Stylist</span><strong id="modal-stylist">Ananya</strong></div>
         <div class="detail-row"><span>Date & Time</span><strong id="modal-datetime">Tue, 21 May 2024 @ 11:30 AM</strong></div>
@@ -354,7 +387,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="../components/navbar.js?v=40"></script>
-  <script src="appointment.js?v=40"></script>
+  <script src="appointment.js?v=41"></script>
 </body>
 </html>
