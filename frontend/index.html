@@ -2,13 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="refresh" content="0; url=home/home.html">
   <title>ZAZZLE SALON | Haute Coiffure</title>
+  <link rel="icon" type="image/png" href="assets/Z logo.png">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d0d0d;
+      color: #f8f5ef;
+      font-family: system-ui, -apple-system, sans-serif;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+    }
+    a { color: #b89758; text-decoration: none; border-bottom: 1px solid #b89758; }
+  </style>
   <script>
-    window.location.replace("home/home.html");
+    (function () {
+      var target = new URL('home/home.html', window.location.href).href;
+      window.location.replace(target);
+    })();
   </script>
 </head>
 <body>
-  <p>Redirecting to <a href="home/home.html">Zazzle Salon Home</a>...</p>
+  <p>Entering ZAZZLE Salon… <a href="home/home.html">Continue to Home</a></p>
 </body>
 </html>
