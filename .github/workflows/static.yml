@@ -1,5 +1,5 @@
 
-name: Deploy ZAZZLE-ORG to GitHub Pages
+name: Build ZAZZLE-ORG Spring Boot
 
 on:
   push:
@@ -10,11 +10,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: zazzle-build
   cancel-in-progress: true
 
 jobs:
@@ -32,34 +30,31 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
-      - name: Install Dependencies
+      - name: Install Frontend Dependencies
         working-directory: frontend
         run: npm ci
 
-      - name: Build Vite Frontend
+      - name: Build Frontend
         working-directory: frontend
         run: npm run build
 
-      - name: Verify Build
-        run: test -f frontend/dist/index.html
+      - name: Verify Frontend
+        run: test -f src/main/resources/static/index.html
 
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Build Artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
-          path: frontend/dist
+          distribution: temurin
+          java-version: '21'
+          cache: maven
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
+      - name: Package Spring Boot
+        run: chmod +x mvnw && ./mvnw clean package -DskipTests
 
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Upload Application JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: zazzle-org-application
+          path: target/*.jar
+          if-no-files-found: error
+          retention-days: 7
